@@ -1,0 +1,320 @@
+
+// function to get the color of a theme
+@function getThemeColor($theme) {
+  @return map-get($themes, $theme);
+}
+
+body.theme {
+  &-red {
+
+    // .btn-primary
+    .btn-primary {
+      // background-color: getThemeColor('dunkelrot');
+      // color: $white;
+
+      // &:hover {
+      //   color: $white;
+      //   background-color: darken(getThemeColor('dunkelrot'), 10%);
+      // }
+    }
+
+  }
+}
+
+
+@each $theme, $colors in $themes {
+  @debug "theme: #{$theme}";
+
+  body.theme-#{"#{$theme}"} {
+    $color: null;
+    @if type-of($colors) == 'map' {
+      $color: map-get($colors, 1);
+    } @else {
+      $color: $colors;
+    }
+    // @debug "color: #{$color}";
+
+    header {
+      background-color: $color;
+
+      .shapes {
+        > span {
+          &:nth-child(1) {
+            background-color: map-get($colors, 2);
+          }
+          &:nth-child(2) {
+            background-color: map-get($colors, 3);
+          }
+        }
+      }
+    }
+
+    footer {
+      background-color: $color;
+
+      .footer-inner {
+        &:before {
+          background-color: $color;
+        }
+        &:after {
+          background-color: $color;
+        }
+      }
+    }
+
+    .sociallinks {
+      a.icon {
+        background-color: $color !important;
+      }
+    }
+
+
+    h1,h2,h3,h4,h5,h6,.headline {
+      color: $color;
+
+      &:after {
+        background-color: $color !important;
+      }
+    }
+
+    // .btn-primary
+    .btn-primary {
+
+      &:before {
+        background-color: $color;
+      }
+
+      &:hover {
+        color: $color !important;
+        background-color: transparent;
+
+        &:before {
+          background-color: transparent;
+          border-color: $color;
+        }
+        &:after {
+          background-color: $color;
+        }
+      }
+    }
+
+    .card.card-news {
+      .content {
+        background-color: $color;
+
+        &:before {
+          border-bottom: 1.5rem solid $color;
+        }
+      }
+      .header {
+        + .content {
+          &:before {
+            border-bottom: 1.5rem solid $color;
+          }
+        }
+      }
+    }
+
+    .card.card-event {
+      .icon {
+        background-color: $color;
+      }
+      .content {
+        .headline {
+          color: $color;
+        }
+        .date {
+          background-color: $color;
+        }
+      }
+    }
+
+    .card.card-service {
+      .body {
+        background-color: $color;
+        border-color: $color;
+        .headline::after {
+          background-color: $white !important;
+        }
+      }
+      &:before {
+        border-color: $color;
+      }
+      &:after {
+        border-color: $color;
+      }
+
+      &:nth-child(2n) {
+        .body {
+          background-color: $white;
+          .content {
+            .headline {
+              color: $color !important;
+              &:after {
+                background-color: $color !important;
+              }
+            }
+          }
+          &:after {
+            background-color: $primary;
+          }
+        }
+
+        &:before {
+          border-bottom: 1.5rem solid $color;
+        }
+        &:after {
+          border-bottom: 1.5rem solid $white;
+          border-color: $white;
+        }
+      }
+
+
+    }
+
+
+    .slick-slider .slick-arrow::after {
+      background-color: $color;
+    }
+    .slider-controls {
+      .slick-dots {
+        .slick-active button {
+          background-color: $color;
+        }
+        button {
+          &:hover {
+            background-color: $color;
+          }
+        }
+      }
+      .arrow {
+        &:after {
+          background-color: $color;
+        }
+      }
+    }
+
+    .sidebox {
+      .header {
+        background-color: $color;
+      }
+    }
+
+    .linklist {
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style-type: none;
+        li {
+          a {
+            &:hover {
+              color: $color;
+            }
+          }
+          &:before {
+            background-color: $color;
+          }
+        }
+      }
+    }
+
+    .accordion {
+      .acc-item {
+        .header {
+          button {
+            &[aria-expanded="true"] {
+              background-color: $color;
+            }
+          }
+        }
+      }
+      .acc-content {
+        .acc-body {
+          a {
+            color: $color;
+          }
+        }
+      }
+    }
+
+    .text {
+      a {
+        color: $color;
+        &:hover {
+          color: darken($color, 5%);
+          text-decoration: underline;
+        }
+      }
+      .subtitle {
+        background-color: $color;
+        &.type-2 {
+          background-color: $dark;
+        }
+      }
+    }
+
+    .mainnav {
+      background-color: $color;
+
+      .navbar-nav .nav-item .submenu {
+        background-color: $color;
+      }
+    }
+
+    .cover {
+      .content {
+        border-color: $color;
+
+        &:after,
+        &:before {
+          background-color: $color;
+        }
+        .date {
+          color: $color;
+        }
+      }
+    }
+
+    .breadcrumb {
+      li.active a {
+        color: $color;
+      }
+    }
+
+    .searchmask .search-results {
+      background-color: $color;
+    }
+
+    .search-results-inline {
+      ul li {
+        a {
+          &:hover {
+            .headline {
+              color: $color;
+            }
+          }
+        }
+        .category {
+          color: $color;
+        }
+      }
+    }
+
+    i.icon-video {
+      background-color: $color;
+    }
+
+    form {
+      .form-group {
+        .field-actions {
+          .btn {
+            &.btn-reset,
+            &.btn-search {
+              background-color: $color;
+            }
+          }
+        }
+      }
+    }
+  }
+}

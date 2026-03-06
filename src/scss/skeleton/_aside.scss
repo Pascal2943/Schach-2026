@@ -1,0 +1,69 @@
+aside {
+  &.cta {
+    position: fixed;
+    top: 50%;
+    transform: translateX(-100%) translateY(-50%);
+    left: 0;
+    z-index: 15;
+    background-color: $lightorange;
+    border-left: 3px solid $orange;
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+
+    &.dark {
+      border-left: 3px solid $black;
+      background-color: $dark;
+
+      .socialmedia {
+        .item {
+          .social-icon {
+            background: $white !important;
+          }
+        }
+
+        li {
+          &:hover {
+            background: $black;
+          }
+        }
+      }
+    }
+
+    &.visible {
+      opacity: 1;
+      transform: translateX(0) translateY(-50%);
+    }
+
+    .socialmedia {
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+
+      .item {
+        $size: 3rem;
+        width: $size;
+        height: $size;
+        padding: $size / 4;
+
+        + .item {
+          margin-left: 0;
+        }
+
+        .social-icon {
+          background: $white !important;
+        }
+      }
+
+      li {
+        &:hover {
+          background: $orange;
+        }
+      }
+    }
+
+    @include media-breakpoint-down("md") {
+      display: none;
+    }
+  }
+}

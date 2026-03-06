@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Galerie Vereinsmeisterschaft 2025', description: 'Album-Unterseite zur Vereinsmeisterschaft 2025 im neuen Seitenraster.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const albumPage = galleryAlbumPages['vereinsmeisterschaft-2025']; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Bilder-Galerie', href: './bilder-galerie.html' },
+        { label: albumPage.title }
+      ],
+      kicker: 'Bilder-Galerie',
+      pageHeading: albumPage.title,
+      pageIntro: albumPage.intro,
+      pageActions: [
+        { label: 'Zur Galerie', href: './bilder-galerie.html', className: 'btn btn-primary' },
+        { label: 'Zum Archiv', href: './archiv.html', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: 'Albumprofil',
+      pageMetaItems: [
+        { label: 'Fokus', value: albumPage.highlight },
+        { label: 'Bilder', value: albumPage.images.length + ' Motive' },
+        { label: 'Kontext', value: 'interne Turnierkultur' }
+      ],
+      pageMetaNote: 'Interne Titelkaempfe waren im Altbestand eigenstaendige Themenstraenge. Das neue Album behaelt diese Lesart bei.'
+    }); %>
+
+    <%- include('../partials/page/gallery-album', { albumPage: albumPage }); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

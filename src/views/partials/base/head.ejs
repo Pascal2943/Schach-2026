@@ -1,0 +1,24 @@
+<%- include('../../data/data'); %>
+<%
+  const pageTitle = typeof title !== 'undefined' && title ? title + ' | ' + site_config.title : site_config.title;
+  const pageDescription = typeof description !== 'undefined' && description ? description : site_config.description;
+%>
+<head>
+  <meta charset="utf-8">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= pageDescription %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<%= site_config.url %>">
+  <meta property="og:image" content="<%= site_config.og_image %>">
+  <meta property="og:description" content="<%= pageDescription %>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/main.css?ts=<%= new Date().getTime() %>">
+  <meta name="theme-color" content="#0a0a0a">
+</head>

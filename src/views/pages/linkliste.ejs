@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Linkliste', description: 'Eigenstaendige Linkliste mit Verbandsseiten, Datenbanken und Schachressourcen.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const heroContent = pageHeroContent.links; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Linkliste' }
+      ],
+      kicker: heroContent.kicker,
+      pageHeading: heroContent.title,
+      pageIntro: heroContent.intro,
+      pageActions: [
+        { label: 'Zur Startseite', href: './index.html#links', className: 'btn btn-primary' },
+        { label: 'Zum Archiv', href: './archiv.html', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: heroContent.meta_title,
+      pageMetaItems: heroContent.meta_items,
+      pageMetaNote: 'Die Linkliste bleibt bewusst eine eigenstaendige Serviceseite und nicht nur ein Footer-Anhang.'
+    }); %>
+
+    <%- include('../partials/section/links', { includeSectionActions: false }); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

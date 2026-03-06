@@ -1,0 +1,54 @@
+﻿<% content= [{
+    title: "Gebäude & Glas",
+    text: "Sonnenschutz, Sichtschutz und Splitterschutz für Fensterflächen. Optimiert das Raumklima und schützt Einrichtung und Personen.",
+    img: "fenster.png"
+},
+{
+    title: "Fahrzeuge & Flotten",
+    text: "Teil- oder Vollfolierung für Firmenfahrzeuge, Transporter und PKW. Starker Werbeeffekt, klare Linien, saubere Montage.",
+    img: "hammer.png"
+},
+{
+    title: "Interieur & Oberflächen",
+    text: "Design- und Schutzfolien für Türen, Theken und Möbel. Ideal für schnelle Modernisierung ohne Austausch.",
+    img: "heizung.png"
+}]
+%>
+
+<section class="sitebreaker py-5" id="ablauf">
+
+       <div class="container position-relative">
+        <div class="row">
+             <div class="headline d-flex justify-content-center">
+            <h3 class="d-inline-block">Folierung, die überall passt</h3>
+        </div>
+        </div>
+
+        <div class="elements my-5">
+
+            <% content.forEach(function (e){  %>
+
+            <div class="element d-flex flex-column align-items-center">
+                <div class="img-wrapper">
+
+                <img src="images/<%= e.img %>" alt="<%= e.title %>">
+
+            </div>
+            <div class="content text-center mt-4">
+                <div class="headline bg-white d-inline-block">
+                    <h4><%= e.title %></h4>
+                </div>
+                <div class="text mt-4">
+                        <%= e.text %>
+                </div>
+            </div>
+            </div>
+
+            <% });%>
+
+        </div>
+       </div>
+       <div class="link">
+        <a href="#kontakt" class="btn btn-primary">Jetzt Angebot anfordern</a>
+       </div>
+</section>

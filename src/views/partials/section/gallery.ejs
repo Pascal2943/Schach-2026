@@ -1,0 +1,35 @@
+<%
+  const showSectionActions = typeof includeSectionActions === 'undefined' ? true : includeSectionActions;
+%>
+<section class="section section-gallery" id="galerie">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Bilder-Galerie</p>
+        <h2 class="section-title">Archivbilder in neuem Raster</h2>
+      </div>
+      <p class="section-intro">Die Galerie bildet das wichtigste visuelle Element der bisherigen Seite ab und ueberfuehrt sie in ein modernes, responsives Grid.</p>
+    </header>
+
+    <div class="album-list" data-reveal>
+      <% galleryAlbums.forEach(function (album) { %>
+        <a class="album-pill" href="<%= album.href %>"><%= album.title %></a>
+      <% }); %>
+    </div>
+
+    <div class="gallery-grid">
+      <% galleryImages.forEach(function (image, index) { %>
+        <figure class="gallery-item size-<%= (index % 6) + 1 %>" data-reveal data-delay="<%= index % 4 %>">
+          <img src="<%= image.src %>" alt="<%= image.alt %>" loading="lazy">
+          <figcaption><%= image.label %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+
+    <% if (showSectionActions) { %>
+      <div class="section-actions" data-reveal>
+        <a class="btn btn-primary" href="./bilder-galerie.html">Zur Galerie-Unterseite</a>
+      </div>
+    <% } %>
+  </div>
+</section>

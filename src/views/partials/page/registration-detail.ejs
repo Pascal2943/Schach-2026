@@ -1,0 +1,30 @@
+<section class="section">
+  <div class="container">
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Turnierdaten</h3>
+        <div class="detail-list">
+          <% marathonFacts.forEach(function (fact) { %>
+            <div class="detail-row">
+              <span><%= fact.label %></span>
+              <strong><%= fact.value %></strong>
+            </div>
+          <% }); %>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Anmeldung vorbereiten</h3>
+        <ul class="archive-bullet-list">
+          <% registrationChecklist.forEach(function (item) { %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+        <p class="archive-note">Die alte Seite nutzte ein Formular. In der neuen Struktur ist die Anmeldung als klarer Kontaktweg mit denselben Pflichtinformationen aufgebaut.</p>
+        <div class="archive-actions">
+          <a class="btn btn-primary" href="mailto:blitz-marathon@koenigsjaeger.email?subject=Anmeldung%205.%20Blitz-Marathon">Anmeldung per E-Mail</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

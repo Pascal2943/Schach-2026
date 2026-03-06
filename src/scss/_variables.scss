@@ -1,0 +1,111 @@
+/*
+ * Pfade
+*/
+$images_path: '/images';
+$fonts_path: '../fonts';
+
+/*
+ * Farben
+*/
+$black: #000000;
+$white: #ffffff;
+$grey: #707070;
+$font_color: #78552E;
+$blue_lighter: #CFECFA;
+$fontcolor: #707070;
+$dark: #181716;
+$light: #fafafa;
+$light2: #efefef;
+$lightorange: #ff9015;
+$orange: #ff6b00;
+$darkorange: #ff5100;
+
+//$primary: #FFCC00;
+$primary: #ff6b00;
+//$primary: #ac0000;
+//$primary: #40C057;
+//$primary: #F4A261;
+//$primary: #00BFFF;
+
+
+$secondary: #14a098;
+
+$nav_color: #0E0E0E;
+
+
+//$blue: #245A41;
+//$green:#731517;
+
+$blue_light: #5bc0de;
+$yellow: #f0ad4e;
+$red: #d9534f;
+
+
+/*
+ * Gradient
+*/
+$gradient-white: linear-gradient(90deg, rgba($white, 0) 0%, rgba($white, 0.78) 20%, rgba($white, 1) 100%);
+
+/*
+ * Sizes
+*/
+$base_gap: 15px;
+$base_gap_2: $base_gap * 2;
+$spacer: 1rem;
+$space: $base_gap * 0.84;
+$space_big: $space * 2;
+
+
+/*
+ * Typo
+*/
+$ptsans: "PT Sans", Helvetica, Arial, sans-serif;
+$font-size-px: 16px;
+
+/*
+ * Z-Indexes
+*/
+$zindex: (
+  normal: 5,
+  logo: 50,
+  modal: 300,
+  slider: 10,
+  menu: 100,
+  header: 150
+);
+
+
+/*
+ * Settings
+*/
+$boxed-layout: 2400px;
+$header-height: 240px;
+$header-height-min: 150px;
+
+
+/*
+ *
+ * Bootstrap Overrides
+ *
+*/
+
+
+$spacers: (
+);
+$spacers: map-merge((0: 0,
+      1: ($spacer * .25),
+      2: ($spacer * .5),
+      3: ($spacer * 1),
+      4: ($spacer * 1.5),
+      5: ($spacer * 3),
+      6: ($spacer * 4),
+      7: ($spacer * 6),
+      8: ($spacer * 8),
+      9: ($spacer * 10),
+      10: ($spacer * 14),
+      11: ($spacer * 16),
+      12: ($spacer * 20),
+      13: ($spacer * 22),
+    ), $spacers);
+
+$menu_width: 30vw;

@@ -1,0 +1,23 @@
+<%
+  const showMarathonPageLink = typeof includeMarathonPageLink === 'undefined' ? true : includeMarathonPageLink;
+%>
+<section class="section section-marathon" id="marathon">
+  <div class="container">
+    <article class="marathon-banner" data-reveal>
+      <div>
+        <p class="section-tag">Turnierhighlight</p>
+        <h2><%= marathon.title %></h2>
+        <p class="marathon-time"><%= marathon.runtime %></p>
+        <p><%= marathon.description %></p>
+      </div>
+      <div class="marathon-actions">
+        <% if (showMarathonPageLink) { %>
+          <a class="btn btn-light" href="<%= marathon.page %>">Zur Veranstaltungsseite</a>
+        <% } %>
+        <a class="btn btn-light" href="<%= marathon.announcement %>" target="_blank" rel="noopener">Ausschreibung</a>
+        <a class="btn btn-light" href="<%= marathon.participants %>" target="_blank" rel="noopener">Teilnehmerliste</a>
+        <a class="btn btn-outline-light" href="<%= marathon.registration %>">Anmeldung</a>
+      </div>
+    </article>
+  </div>
+</section>

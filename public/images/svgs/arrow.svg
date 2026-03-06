@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52.761" height="59.003" viewBox="0 0 52.761 59.003">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rechteck_561" data-name="Rechteck 561" width="52.761" height="59.003" transform="translate(0 0)" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Gruppe_289" data-name="Gruppe 289" transform="translate(52.761 59.003) rotate(180)">
+    <g id="Gruppe_289-2" data-name="Gruppe 289" clip-path="url(#clip-path)">
+      <path id="Pfad_1567" data-name="Pfad 1567" d="M52.758,29.569a4.553,4.553,0,0,1-.611,2.442,5.836,5.836,0,0,1-2.076,1.832L6.474,57.9A5.844,5.844,0,0,1,3.421,59a3.2,3.2,0,0,1-2.384-1.1A3.476,3.476,0,0,1,0,55.458,3.226,3.226,0,0,1,.613,53.44a6.707,6.707,0,0,1,2.32-1.646L43.478,29.813,2.444,6.855A3.622,3.622,0,0,1,.368,3.435,3.432,3.432,0,0,1,1.4.929,3.057,3.057,0,0,1,3.91.016a5.725,5.725,0,0,1,2.931,1.1L49.7,25.3q3.051,1.712,3.054,4.274" fill="#004d9e"/>
+    </g>
+  </g>
+</svg>

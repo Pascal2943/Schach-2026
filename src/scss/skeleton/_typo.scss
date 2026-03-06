@@ -1,0 +1,66 @@
+a {
+  background-color: transparent;
+  text-decoration: none;
+
+  &.color-white:hover {
+    text-decoration: none;
+    color: #e6e6e6;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.headline {
+  // @include text-hyphens;
+}
+
+h4 {
+  margin: 20px 0 10px;
+}
+
+@include media-breakpoint-down(lg) {
+  h1 {
+    font-size: calc(#{$font-size-h1} * 0.6);
+  }
+
+  h2 {
+    font-size: calc(#{$font-size-h2} * 0.6);
+  }
+
+  h3 {
+    font-size: calc(#{$font-size-h3} * 0.65);
+  }
+
+  h4 {
+    font-size: calc(#{$font-size-h4} * 0.8);
+  }
+}
+
+.color-white {
+  color: $white;
+}
+
+ul {
+  padding-left: 40px;
+}
+
+h1>span,
+h2>span,
+h3>span,
+h4>span {
+
+  color: #fff;
+  background-color: #000;
+  box-shadow: -5px 0px 0 4px #000, 5px 0px 0 4px #000, inset 0 0 0 4px #000, inset 0 0 0 4px #000;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: break-word;
+  line-height: 150%;
+  margin-left: 5px;
+  text-transform: uppercase;
+
+}

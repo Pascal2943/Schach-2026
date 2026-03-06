@@ -1,0 +1,55 @@
+.masonry {
+    --masonry-columns: 3;
+    --masonry-gap: #{$grid-gutter-width};
+    position: relative;
+    display: block;
+
+    .item {
+        width: calc((100% - (var(--masonry-columns) - 1) * var(--masonry-gap)) / var(--masonry-columns));
+        margin-bottom: var(--masonry-gap);
+        box-sizing: border-box;
+    }
+
+    @include media-breakpoint-down(lg) {
+        --masonry-columns: 2;
+    }
+
+    @include media-breakpoint-only(sm) {
+        --masonry-columns: 1;
+        --masonry-gap: #{ $grid-gutter-width * 0.75 };
+    }
+
+    @include media-breakpoint-down(sm) {
+        --masonry-columns: 1;
+        --masonry-gap: #{ $grid-gutter-width * 0.5 };
+    }
+
+    .image {
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    &.is-static {
+        --masonry-columns: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: var(--masonry-gap);
+
+        .item {
+            position: static;
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        @include media-breakpoint-only(sm) {
+            --masonry-gap: #{ $grid-gutter-width * 0.75 };
+        }
+
+        @include media-breakpoint-down(sm) {
+            --masonry-gap: #{ $grid-gutter-width * 0.5 };
+        }
+    }
+}

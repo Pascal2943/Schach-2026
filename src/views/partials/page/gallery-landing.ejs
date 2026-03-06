@@ -1,0 +1,47 @@
+<section class="section section-compact">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Galerie-Unterseiten</p>
+        <h2 class="section-title">Ereignisse als eigene Albumseiten</h2>
+      </div>
+      <p class="section-intro">Die alte Website fuehrte viele Ereignisse als eigene Galerieeintraege. In der neuen Struktur werden die aktuellen Schwerpunkte als eigene Album-Unterseiten gebaut, waehrend die Startseite weiterhin nur den visuellen Ueberblick zeigt.</p>
+    </header>
+
+    <div class="album-card-grid">
+      <% galleryAlbums.forEach(function (album, index) { %>
+        <article class="panel album-card" data-reveal data-delay="<%= index % 3 %>">
+          <p class="archive-card-year">Album</p>
+          <h3><a href="<%= album.href %>"><%= album.title %></a></h3>
+          <p><%= album.description %></p>
+          <a class="archive-inline-link" href="<%= album.href %>">Album oeffnen</a>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Aktuelle Branches</h3>
+        <div class="archive-pill-list">
+          <% galleryLegacyGroups.forEach(function (item) { %>
+            <div class="archive-pill">
+              <strong><%= item %></strong>
+            </div>
+          <% }); %>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Rueckbindung an die Startseite</h3>
+        <p>Die Bildrubrik bleibt weiterhin als Sektion auf der Startseite bestehen. Die Unterseiten uebernehmen die Rolle der frueheren Einzelgalerien und vertiefen die Themen mit eigenem Einstieg.</p>
+        <div class="archive-actions">
+          <a class="btn btn-primary" href="./index.html#galerie">Zur Startseiten-Galerie</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

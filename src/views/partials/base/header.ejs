@@ -1,0 +1,25 @@
+<%
+  const homeHref = typeof isSubpage !== 'undefined' && isSubpage ? './index.html#start' : '#start';
+  const contactHref = typeof isSubpage !== 'undefined' && isSubpage ? './index.html#kontakt' : '#kontakt';
+%>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="<%= homeHref %>" aria-label="Zur Startseite">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>Koenigsjaeger</strong>
+        <small>Schach in Hungen</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Navigation oeffnen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <%- include('./nav', { isSubpage: typeof isSubpage !== 'undefined' && isSubpage }); %>
+
+    <a class="header-cta" href="<%= contactHref %>"><%= typeof isSubpage !== 'undefined' && isSubpage ? 'Zum Kontakt' : 'Reinschnuppern' %></a>
+  </div>
+</header>

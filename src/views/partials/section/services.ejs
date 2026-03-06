@@ -1,0 +1,47 @@
+﻿<% services = [
+{
+    title:'Glasfolierung',
+    text:'Sonnenschutz-, Sichtschutz- und Sicherheitsfolien für Büros, Praxen, Handel und Zuhause. Mehr Komfort und Privatsphäre bei voller Lichtausbeute.',
+    png: 'fenster.png'
+},
+{
+    title:'Fahrzeugfolierung',
+    text:'Teil- oder Vollfolierung für Firmenflotten, Werbeträger oder Farbwechsel. Langlebig, rückstandsfrei entfernbar und auf Wunsch mit Design.',
+    png: 'hammer.png'
+},
+{
+    title:'Lackschutz & Design',
+    text:'Schützt Lack und Oberflächen vor Steinschlag, Kratzern und UV-Einfluss. Ideal für Fahrzeuge, Empfangsbereiche und stark genutzte Flächen.',
+    png: 'heizung.png'
+},
+]
+
+%>
+
+<section class="services my-7" id="leistungen">
+    <div class="container position-relative">
+        <div class="verticale-row"></div>
+        <% services.forEach(function(service, index) { %>
+        <div class="row my-5 position-relative d-flex <%= index % 2 ? 'flex-row-reverse' : '' %>">
+             
+            <div class="circle-icon">
+                <img src="images/circle_icon.png" alt="">
+            </div>
+
+            <div class="col-12 col-md-6 px-4 px-md-6">
+                <div class="img-wrapper <%= index % 2 ? '' : 'text-end' %>">
+                <img src="/images/<%= service.png %>" alt="<%= service.title %>">
+                </div>
+            </div>
+            <div class="col-12 mt-2 mt-md-0 col-md-6 px-4 px-md-6 d-flex align-items-center">
+                <div class="text <%= index % 2 ? 'text-end ms-auto' : '' %>">
+                <div class="title mb-3"><span><%= service.title %></span></div>
+                <p><%= service.text %></p>
+               </div>
+            </div>
+            
+        </div>
+        <% }) %> 
+    </div>
+
+</section>

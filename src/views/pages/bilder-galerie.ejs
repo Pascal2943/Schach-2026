@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Bilder-Galerie', description: 'Galerie-Landingpage mit Album-Unterseiten nach dem Vorbild der alten Vereinswebsite.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const heroContent = pageHeroContent.gallery; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Bilder-Galerie' }
+      ],
+      kicker: heroContent.kicker,
+      pageHeading: heroContent.title,
+      pageIntro: heroContent.intro,
+      pageActions: [
+        { label: 'Album oeffnen', href: galleryAlbums[0].href, className: 'btn btn-primary' },
+        { label: 'Zur Startseite', href: './index.html#galerie', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: heroContent.meta_title,
+      pageMetaItems: heroContent.meta_items,
+      pageMetaNote: 'Die Startseite behaelt die kompakte Galerie. Diese Seite uebernimmt die Unterseitenlogik des Altbestands.'
+    }); %>
+
+    <%- include('../partials/page/gallery-landing'); %>
+    <%- include('../partials/section/gallery', { includeSectionActions: false }); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

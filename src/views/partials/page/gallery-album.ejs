@@ -1,0 +1,36 @@
+<section class="section">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Album</p>
+        <h2 class="section-title"><%= albumPage.title %></h2>
+      </div>
+      <p class="section-intro"><%= albumPage.intro %></p>
+    </header>
+
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Schwerpunkt</h3>
+        <p><%= albumPage.highlight %></p>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Weitere Alben</h3>
+        <div class="year-switcher">
+          <% galleryAlbums.forEach(function (album) { %>
+            <a class="year-switcher-link <%= album.href === albumPage.href ? 'is-current' : '' %>" href="<%= album.href %>"><%= album.title %></a>
+          <% }); %>
+        </div>
+      </article>
+    </div>
+
+    <div class="gallery-grid gallery-grid-album">
+      <% albumPage.images.forEach(function (image, index) { %>
+        <figure class="gallery-item size-<%= (index % 6) + 1 %>" data-reveal data-delay="<%= index % 3 %>">
+          <img src="<%= image.src %>" alt="<%= image.alt %>" loading="lazy">
+          <figcaption><%= image.label %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>

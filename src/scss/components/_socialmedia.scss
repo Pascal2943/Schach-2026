@@ -1,0 +1,92 @@
+.socialmedia {
+  display: flex;
+  flex-direction: row;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  list-style-type: 0;
+
+  .item {
+    $size: 2rem;
+    width: $size;
+    height: $size;
+    padding: $size / 8;
+    transition: all 0.2s ease-in-out;
+
+    +.item {
+      margin-left: 0.5rem;
+    }
+
+    &:hover {
+      .icon {
+        background-color: rgba($orange, 0.8);
+      }
+    }
+  }
+
+  .social-icon {
+    &.icon {
+      background: $orange;
+      vertical-align: middle;
+      text-indent: -9999px;
+      margin: 0;
+      display: block;
+
+      @include default-mask-settings;
+      mask-size: contain;
+      mask-position: 50%;
+      width: 100%;
+      height: 100%;
+      transition: all 0.4s ease-in-out;
+
+      &-facebook {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/facebook.svg');
+      }
+
+      &-instagram {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/instagram.svg');
+      }
+
+      &-twitter {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/twitter.svg');
+      }
+
+      &-youtube {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/youtube.svg');
+      }
+
+      &-pinterest {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/pinterest.svg');
+      }
+
+      &-linkedin {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/linkedin.svg');
+      }
+
+      &-xing {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/socials/xing.svg');
+      }
+
+      &-phone {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/icon_iphone.svg');
+      }
+
+      &-mail {
+        @extend .icon;
+        mask-image: url('#{$images_path}/svgs/icon_message.svg');
+      }
+
+      &:hover {
+        background-color: rgba($white, 0.8);
+      }
+    }
+  }
+}

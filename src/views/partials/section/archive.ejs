@@ -1,0 +1,46 @@
+<section class="section section-archive" id="archiv">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Archiv & Presse</p>
+        <h2 class="section-title">Langfristige Historie sichtbar gemacht</h2>
+      </div>
+      <p class="section-intro">Die gespiegelt vorliegende Archivseite unter <code>Archiv/schach</code> wurde in einen eigenstaendigen Seitenbereich ueberfuehrt. Jahresarchive, Presse und Legacy-Struktur sind jetzt vorbereitet.</p>
+    </header>
+
+    <div class="archive-layout">
+      <article class="panel" data-reveal>
+        <h3>Mitteilungen nach Jahr</h3>
+        <ul class="timeline-list">
+          <% archiveYears.forEach(function (entry) { %>
+            <li>
+              <a href="<%= entry.href %>">
+                <span><%= entry.year %></span>
+                <strong><%= entry.title %></strong>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Presseberichte 2026</h3>
+        <ul class="press-list">
+          <% pressFeatures.forEach(function (entry) { %>
+            <li>
+              <a href="<%= entry.href %>">
+                <p><%= entry.date %> | <%= entry.source %></p>
+                <strong><%= entry.title %></strong>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+      </article>
+    </div>
+
+    <div class="archive-actions" data-reveal data-delay="2">
+      <a class="btn btn-primary" href="./archiv.html">Zum Archivbereich</a>
+      <a class="btn btn-light" href="<%= pressArchive.href %>">Presse oeffnen</a>
+    </div>
+  </div>
+</section>

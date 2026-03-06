@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="30.57" height="26.906" viewBox="0 0 30.57 26.906">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Pfad_142" data-name="Pfad 142" d="M13.31,46.782C10.006,44.724,7.9,41.6,7.9,38.107c0-6.191,6.625-11.218,14.785-11.218s14.785,5.027,14.785,11.218S30.841,49.326,22.681,49.326a19.024,19.024,0,0,1-4.938-.642c-1.11,3.96-7.607,4.111-7.607,4.111l3.173-6.013h0Z" transform="translate(-7.896 -26.889)" clip-rule="evenodd"/>
+    </clipPath>
+  </defs>
+  <g id="Ebene1" transform="translate(-7.396 -26.389)">
+    <path id="Pfad_140" data-name="Pfad 140" d="M13.31,46.782C10.006,44.724,7.9,41.6,7.9,38.107c0-6.191,6.625-11.218,14.785-11.218s14.785,5.027,14.785,11.218S30.841,49.326,22.681,49.326a19.024,19.024,0,0,1-4.938-.642c-1.11,3.96-7.607,4.111-7.607,4.111l3.173-6.013h0Z" fill="none" fill-rule="evenodd"/>
+    <g id="Gruppe_158" data-name="Gruppe 158" transform="translate(7.896 26.889)" clip-path="url(#clip-path)">
+      <path id="Pfad_141" data-name="Pfad 141" d="M77.782,0H68.914a70.729,70.729,0,0,0,0,48.541h8.868Z" transform="translate(-44.701 -13.052)" fill="#f3f3f3" fill-rule="evenodd"/>
+    </g>
+    <path id="Pfad_143" data-name="Pfad 143" d="M13.31,46.782C10.006,44.724,7.9,41.6,7.9,38.107c0-6.191,6.625-11.218,14.785-11.218s14.785,5.027,14.785,11.218S30.841,49.326,22.681,49.326a19.024,19.024,0,0,1-4.938-.642c-1.11,3.96-7.607,4.111-7.607,4.111l3.173-6.013h0Z" fill="none" stroke="#ff6b00" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="1.5" stroke-width="1" fill-rule="evenodd"/>
+  </g>
+</svg>

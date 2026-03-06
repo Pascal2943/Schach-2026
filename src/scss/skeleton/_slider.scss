@@ -1,0 +1,240 @@
+.gallery {
+
+  .headline {
+
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%)
+  }
+
+  .text {
+
+    max-width: 80%;
+
+  }
+
+  .slick-prev::before,
+  .slick-next::before {
+
+    display: inline-block;
+    content: "";
+    height: 0;
+
+  }
+
+  .slick-slider {
+
+    &.slick-initialized {}
+
+    .slick-list {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slick-arrow {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      transform: translateY(-50%);
+      appearance: none;
+      border: none;
+      font-size: 0px;
+      background-color: transparent;
+      transition: all 0.3s ease-in-out;
+      width: 3rem;
+      height: 3rem;
+
+      &:after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-image: url(#{$images_path}/icons/icon-arrowleft.svg);
+        @include default-background-settings;
+      }
+
+      &.slick-prev {
+        left: 0;
+        transform: translateY(-50%) translateX(-125%);
+        right: auto;
+
+        @include media-breakpoint-down(lg) {
+          transform: translateY(-50%) translateX(-50%);
+        }
+
+        &:hover {
+          transform: translateY(-50%) translateX(-110%);
+
+          @include media-breakpoint-down(lg) {
+            transform: translateY(-50%) translateX(-40%);
+          }
+        }
+      }
+
+      &.slick-next {
+        left: auto;
+        right: 0;
+        transform: translateY(-50%) translateX(125%);
+
+        @include media-breakpoint-down(lg) {
+          transform: translateY(-50%) translateX(50%);
+        }
+
+        &:after {
+          transform: rotate(180deg);
+        }
+
+        &:hover {
+          transform: translateY(-50%) translateX(110%);
+
+          @include media-breakpoint-down(lg) {
+            transform: translateY(-50%) translateX(40%);
+          }
+        }
+      }
+    }
+
+    .slick-dots {
+      position: absolute;
+      z-index: 5;
+      width: 100%;
+      left: 0;
+      right: 0;
+      bottom: $space_big;
+
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+
+      button {
+        appearance: none;
+        border: none;
+        font-size: 0px;
+        width: 0.88rem;
+        height: 0.88rem;
+        background-color: $blue_lighter;
+        transition: all 0.3s ease-in-out;
+        margin: 0 0.5rem;
+        border-radius: 50%;
+
+        &:hover {
+          background-color: $secondary;
+        }
+      }
+
+      .slick-active {
+        button {
+          background-color: $secondary;
+          transform: scale(1.375);
+        }
+      }
+    }
+
+    .slick-disabled {
+      display: none !important;
+    }
+
+    &.slick-dotted {
+      padding-bottom: calc(#{$space_big} * 2);
+
+      .slick-arrow {
+        transform: translateY(calc(-50% - #{$space_big}));
+      }
+    }
+  }
+
+  .gallery-slider {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: $base_gap;
+
+    .image {
+
+      height: 300px;
+      width: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+
+      img {
+
+        width: 100%;
+        height: 100%;
+
+      }
+
+    }
+
+
+    .slick-slider {
+      position: inherit;
+
+      .slick-track {
+        display: flex;
+      }
+
+      $slide_gap: $space_big;
+
+      .slick-list {
+        overflow: visible;
+        margin-left: calc(#{$slide_gap} * -1);
+      }
+
+      .slick-slide {
+        margin-left: $slide_gap;
+      }
+
+      .slick-arrow {
+        $size: 3.1rem;
+        width: $size;
+        height: $size;
+        top: 50%;
+        background: transparent;
+        transform: translateY(-50%);
+
+        &:after,
+        &:before {
+          background: none;
+          mask-size: 3rem;
+          mask-image: url(#{$images_path}/svgs/arrow.svg);
+          background-color: $primary;
+          @include default-mask-settings;
+          transition: all 0.3s ease-in-out;
+        }
+
+        &:hover {
+          transform: translateY(-50%);
+
+          &:after,
+          &:before {
+            background-color: $secondary;
+          }
+        }
+
+        @include media-breakpoint-down(lg) {
+          display: none !important;
+        }
+      }
+    }
+
+    .slick-slide {
+      transition: all 0.3s ease-in-out;
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 20%;
+      height: 100%;
+      right: 0;
+      left: auto;
+      top: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba($white, 0) 0%, rgba($white, 1) 100%);
+    }
+  }
+
+}

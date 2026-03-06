@@ -1,0 +1,64 @@
+﻿<%
+  items = [
+    {
+      img: '/images/folie-1.png',
+      alt: 'Sonnenschutzfolie an Bürofenstern'
+    },
+    {
+      img: '/images/folie-2.png',
+      alt: 'Sichtschutzfolie in Besprechungsräumen'
+    },
+    {
+      img: '/images/folie-3.png',
+      alt: 'Fahrzeugvollfolierung in Firmenfarben'
+    },
+    {
+      img: '/images/folie-4.png',
+      alt: 'Schaufenster mit UV-Schutzfolie'
+    },
+    {
+      img: '/images/folie-5.png',
+      alt: 'Lackschutzfolie am Fahrzeug'
+    },
+    {
+      img: '/images/folie-2.png',
+      alt: 'Folierung von Theken und Oberflächen'
+    },
+    {
+      img: '/images/folie-3.png',
+      alt: 'Fahrzeugbeschriftung für Flotten'
+    }
+  ];
+%>
+<section class="gallery mt-5 mt-lg-7 py-7" id="referenzen">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <div class="headline">
+          <h3><span>Referenzen <br>
+            <strong>aus der Praxis</strong></span></h3>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="text">
+          Glas, Fahrzeuge und Interieur – hier sehen Sie ausgewählte Projekte aus Büro, Handel, Flotte und Privat.
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5 mt-lg-7">
+      <div class="col-12">
+        <div class="masonry" data-event="masonry" data-animate="stacked-fadein-1by1">
+          <% items.forEach(function(e){ %>
+            <div class="item">
+              <div class="image">
+                <a href="<%= e.img %>" data-fancybox="gallery-masonry">
+                  <img src="<%= e.img %>" alt="<%= e.alt %>" />
+                </a>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+    </div>
+</section>

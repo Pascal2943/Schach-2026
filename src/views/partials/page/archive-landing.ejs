@@ -1,0 +1,138 @@
+<%
+  const archiveStatItems = [
+    { value: archiveYears.length, label: 'Jahresarchive' },
+    { value: pressArchive.entries.length, label: 'kuratierte Pressethemen' },
+    { value: archiveLegacyTopics.length, label: 'Legacy-Rubriken' }
+  ];
+%>
+
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <nav class="breadcrumbs" aria-label="Brotkrumen">
+        <a href="./index.html#archiv">Startseite</a>
+        <span>/</span>
+        <span>Archiv</span>
+      </nav>
+      <p class="page-kicker">Archivbereich</p>
+      <h1 class="page-title">Archiv und Presse als eigenstaendige Seitenstruktur</h1>
+      <p class="page-intro">Die gespiegelt vorliegende Website unter <code>Archiv/schach</code> zeigt, dass die alte Archivnavigation weit ueber eine einfache Jahresliste hinausging. Diese Seite ueberfuehrt die wichtigsten Pfade in eine moderne Mehrseiten-Struktur und macht die naechsten Migrationsschritte sichtbar.</p>
+      <div class="archive-actions">
+        <a class="btn btn-primary" href="./index.html#archiv">Zurueck zur Startseite</a>
+        <a class="btn btn-light" href="<%= pressArchive.href %>">Presse oeffnen</a>
+      </div>
+    </div>
+
+    <aside class="panel page-summary-panel" data-reveal data-delay="1">
+      <h2>Aus der Analyse uebernommen</h2>
+      <ul class="page-meta-list">
+        <% archiveStatItems.forEach(function (item) { %>
+          <li>
+            <span><%= item.label %></span>
+            <strong><%= item.value %></strong>
+          </li>
+        <% }); %>
+      </ul>
+      <p class="archive-note">Grundlage ist die HTTrack-Spiegelung unter <code>Archiv/schach</code> mit getrennten Bereichen fuer Mitteilungen, Presseberichte und weitere Archivrubriken.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Mitteilungen</p>
+        <h2 class="section-title">Jahresarchive nach der alten Seitenlogik</h2>
+      </div>
+      <p class="section-intro">Jede Jahresseite bleibt chronologisch gedacht, wird aber nicht mehr als Fliesstextwust dargestellt. Stattdessen zeigt jede Unterseite eine kuratierte Auswahl ihrer praegenden Themen.</p>
+    </header>
+
+    <div class="archive-card-grid">
+      <% archiveYears.forEach(function (entry, index) { const archivePage = archiveYearPages[entry.year]; %>
+        <article class="panel archive-card" data-reveal data-delay="<%= index % 3 %>">
+          <div class="archive-card-header">
+            <div>
+              <p class="archive-card-year"><%= entry.year %></p>
+              <h3><a href="<%= entry.href %>"><%= entry.title %></a></h3>
+            </div>
+            <span class="archive-chip"><%= entry.selection_count %></span>
+          </div>
+          <p><%= entry.description %></p>
+          <ul class="archive-highlight-list">
+            <% archivePage.entries.slice(0, 2).forEach(function (highlight) { %>
+              <li><%= highlight.title %></li>
+            <% }); %>
+          </ul>
+          <a class="archive-inline-link" href="<%= entry.href %>">Jahresseite lesen</a>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Presse</p>
+        <h2 class="section-title">Presseberichte bleiben ein eigener Strang</h2>
+      </div>
+      <p class="section-intro">Die Legacy-Seite trennte Vereinsmitteilungen und Presse konsequent. Diese Trennung bleibt erhalten, damit interne und externe Kommunikation sauber unterscheidbar bleiben.</p>
+    </header>
+
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Aktuelle Auswahl 2026</h3>
+        <ul class="press-list">
+          <% pressArchive.entries.forEach(function (entry) { %>
+            <li>
+              <a href="<%= pressArchive.href %>#<%= entry.id %>">
+                <p><%= entry.date %> | <%= entry.source %></p>
+                <strong><%= entry.title %></strong>
+              </a>
+            </li>
+          <% }); %>
+        </ul>
+        <div class="archive-actions">
+          <a class="btn btn-primary" href="<%= pressArchive.href %>">Zur Presseseite</a>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Weitere Pressejahrgaenge</h3>
+        <div class="archive-pill-list">
+          <% pressArchive.years.forEach(function (yearItem) { %>
+            <div class="archive-pill <%= yearItem.state === 'migriert' ? 'is-active' : '' %>">
+              <strong><%= yearItem.label %></strong>
+              <small><%= yearItem.note %></small>
+            </div>
+          <% }); %>
+        </div>
+        <p class="archive-note"><%= pressArchive.note %></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="legacy-topics">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Legacy-Struktur</p>
+        <h2 class="section-title">Weitere Pfade aus der alten Archivnavigation</h2>
+      </div>
+      <p class="section-intro">Die alte Archivseite enthielt weitere Rubriken, die inhaltlich relevant bleiben. Sie sind hier als naechste Migrationskandidaten dokumentiert.</p>
+    </header>
+
+    <div class="structure-grid">
+      <% archiveLegacyTopics.forEach(function (topic, index) { %>
+        <article class="panel structure-card" data-reveal data-delay="<%= index % 3 %>">
+          <h3><%= topic.title %></h3>
+          <p><%= topic.text %></p>
+          <p class="archive-path"><%= topic.legacy_path %></p>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>

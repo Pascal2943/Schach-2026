@@ -1,0 +1,35 @@
+<%
+  const navPrefix = typeof isSubpage !== 'undefined' && isSubpage ? './index.html' : '';
+  const getNavHref = function (item) {
+    if (item.href) {
+      return item.href;
+    }
+    return navPrefix + '#' + item.id;
+  };
+%>
+<nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+  <ul class="site-nav-list">
+    <% navigationGroups.forEach(function (group) { %>
+      <li class="site-nav-item <%= group.items ? 'has-panel' : 'is-direct' %>">
+        <% if (group.items && group.items.length) { %>
+          <details class="nav-group">
+            <summary>
+              <span><%= group.label %></span>
+              <span class="nav-group-count"><%= group.items.length %></span>
+            </summary>
+            <div class="nav-panel">
+              <% group.items.forEach(function (item) { %>
+                <a class="nav-panel-link" href="<%= getNavHref(item) %>">
+                  <strong><%= item.label %></strong>
+                  <small><%= item.description %></small>
+                </a>
+              <% }); %>
+            </div>
+          </details>
+        <% } else { %>
+          <a class="nav-direct-link" href="<%= getNavHref(group) %>"><%= group.label %></a>
+        <% } %>
+      </li>
+    <% }); %>
+  </ul>
+</nav>

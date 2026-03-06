@@ -1,0 +1,43 @@
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <nav class="breadcrumbs" aria-label="Brotkrumen">
+        <% breadcrumbs.forEach(function (item, index) { %>
+          <% if (item.href) { %>
+            <a href="<%= item.href %>"><%= item.label %></a>
+          <% } else { %>
+            <span><%= item.label %></span>
+          <% } %>
+          <% if (index < breadcrumbs.length - 1) { %>
+            <span>/</span>
+          <% } %>
+        <% }); %>
+      </nav>
+      <p class="page-kicker"><%= kicker %></p>
+      <h1 class="page-title"><%= pageHeading %></h1>
+      <p class="page-intro"><%= pageIntro %></p>
+      <% if (pageActions && pageActions.length) { %>
+        <div class="archive-actions">
+          <% pageActions.forEach(function (action) { %>
+            <a class="<%= action.className %>" href="<%= action.href %>"><%= action.label %></a>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+
+    <aside class="panel page-summary-panel" data-reveal data-delay="1">
+      <h2><%= pageMetaTitle %></h2>
+      <ul class="page-meta-list">
+        <% pageMetaItems.forEach(function (item) { %>
+          <li>
+            <span><%= item.label %></span>
+            <strong><%= item.value %></strong>
+          </li>
+        <% }); %>
+      </ul>
+      <% if (pageMetaNote) { %>
+        <p class="archive-note"><%= pageMetaNote %></p>
+      <% } %>
+    </aside>
+  </div>
+</section>

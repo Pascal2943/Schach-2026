@@ -1,0 +1,20 @@
+<section class="section">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Datenschutz</p>
+        <h2 class="section-title">Die frueheren Datenschutzseiten als lesbare Abschnitte</h2>
+      </div>
+      <p class="section-intro">Die fruehere Website trennte Datenschutz in mehrere Menuepunkte. Die neue Gestaltung fuehrt die Themen als strukturierte Bereiche zusammen und markiert den Bereich als klar eigenstaendige Seite.</p>
+    </header>
+
+    <div class="legal-grid">
+      <% privacySections.forEach(function (section, index) { %>
+        <article class="panel detail-card" data-reveal data-delay="<%= index % 3 %>">
+          <span><%= section.title %></span>
+          <strong><%= section.text %></strong>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>

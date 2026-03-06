@@ -1,0 +1,91 @@
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <nav class="breadcrumbs" aria-label="Brotkrumen">
+        <a href="./index.html#archiv">Startseite</a>
+        <span>/</span>
+        <a href="./archiv.html">Archiv</a>
+        <span>/</span>
+        <span>Presse</span>
+      </nav>
+      <p class="page-kicker">Presseberichte</p>
+      <h1 class="page-title">Externe Wahrnehmung des Vereins in eigener Struktur</h1>
+      <p class="page-intro"><%= pressArchive.intro %></p>
+      <div class="archive-actions">
+        <a class="btn btn-primary" href="./archiv.html">Zur Archiv-Uebersicht</a>
+        <a class="btn btn-light" href="<%= archiveYearPages['2026'].href %>">Zu den Mitteilungen 2026</a>
+      </div>
+    </div>
+
+    <aside class="panel page-summary-panel" data-reveal data-delay="1">
+      <h2>Presselogik</h2>
+      <ul class="page-meta-list">
+        <li>
+          <span>Aktiver Jahrgang</span>
+          <strong>2026</strong>
+        </li>
+        <li>
+          <span>Kuratierte Auswahl</span>
+          <strong><%= pressArchive.entries.length %> Themen</strong>
+        </li>
+        <li>
+          <span>Weitere Jahrgaenge</span>
+          <strong><%= pressArchive.years.length - 1 %> Legacy-Hinweise</strong>
+        </li>
+      </ul>
+      <p class="archive-note"><%= pressArchive.note %></p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Hungener Anzeiger</p>
+        <h2 class="section-title">Auswahl der Presseberichte 2026</h2>
+      </div>
+      <p class="section-intro">Die Presseberichte bleiben bewusst von den Vereinsmitteilungen getrennt. So wird sichtbar, wie Themen aus der Vereinsseite in der oeffentlichen Berichterstattung gespiegelt werden.</p>
+    </header>
+
+    <div class="archive-entry-list">
+      <% pressArchive.entries.forEach(function (entry, index) { %>
+        <article class="panel archive-entry-card" id="<%= entry.id %>" data-reveal data-delay="<%= index % 3 %>">
+          <div class="archive-entry-meta">
+            <span><%= entry.date %></span>
+            <span><%= entry.source %></span>
+          </div>
+          <h3><%= entry.title %></h3>
+          <p><%= entry.text %></p>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Weitere Pressejahrgaenge im Altbestand</h3>
+        <div class="archive-pill-list">
+          <% pressArchive.years.forEach(function (yearItem) { %>
+            <div class="archive-pill <%= yearItem.state === 'migriert' ? 'is-active' : '' %>">
+              <strong><%= yearItem.label %></strong>
+              <small><%= yearItem.note %></small>
+            </div>
+          <% }); %>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Verknuepfte Mitteilungsjahre</h3>
+        <div class="year-switcher">
+          <% archiveYearOrder.forEach(function (year) { const yearPage = archiveYearPages[year]; %>
+            <a class="year-switcher-link" href="<%= yearPage.href %>"><%= year %></a>
+          <% }); %>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

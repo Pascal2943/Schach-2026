@@ -1,0 +1,59 @@
+<%
+  const showSectionActions = typeof includeSectionActions === 'undefined' ? true : includeSectionActions;
+%>
+<section class="section section-season" id="saison">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Saison 2025/2026</p>
+        <h2 class="section-title">Ligen, Spieltage und Ergebnisse</h2>
+      </div>
+      <p class="section-intro">Die Ligen- und Ergebniselemente spiegeln die Struktur der archivierten Saisonseite wider und sind als responsive Datenbereiche umgesetzt.</p>
+    </header>
+
+    <div class="league-grid">
+      <% leagueLinks.forEach(function (item, index) { %>
+        <article class="league-card" data-reveal data-delay="<%= index % 4 %>">
+          <h3><%= item.league %></h3>
+          <a href="<%= item.table_url %>" target="_blank" rel="noopener">Tabelle / Gruppe</a>
+          <a href="<%= item.oracle_url %>" target="_blank" rel="noopener">Liga-Orakel</a>
+        </article>
+      <% }); %>
+    </div>
+
+    <div class="panel season-table" data-reveal>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Runde</th>
+              <th>Spieltag</th>
+              <th>Liga</th>
+              <th>Heim</th>
+              <th>Auswaerts</th>
+              <th>Ergebnis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% seasonResults.forEach(function (match) { %>
+              <tr>
+                <td><%= match.round %></td>
+                <td><%= match.date %></td>
+                <td><span class="league-badge"><%= match.league %></span></td>
+                <td><%= match.home %></td>
+                <td><%= match.away %></td>
+                <td><strong><%= match.result %></strong></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <% if (showSectionActions) { %>
+      <div class="section-actions" data-reveal>
+        <a class="btn btn-primary" href="./saison-2025-2026.html">Zur Saisonseite</a>
+      </div>
+    <% } %>
+  </div>
+</section>

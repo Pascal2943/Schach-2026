@@ -1,0 +1,44 @@
+<%
+  const showSectionActions = typeof includeSectionActions === 'undefined' ? true : includeSectionActions;
+%>
+<section class="section section-overview" id="aktuelles">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Struktur aus dem Archiv</p>
+        <h2 class="section-title">Aktuelles, Mitteilungen und Vereinsprofil</h2>
+      </div>
+      <p class="section-intro">Die Inhalte basieren auf den uebernommenen Vereinsseiten und wurden in moderne, klar gegliederte Karten und Informationsbloecke ueberfuehrt.</p>
+    </header>
+
+    <div class="values-grid">
+      <% clubValues.forEach(function (item, index) { %>
+        <article class="value-card" data-reveal data-delay="<%= index % 4 %>">
+          <h3><%= item.title %></h3>
+          <p><%= item.text %></p>
+        </article>
+      <% }); %>
+    </div>
+
+    <div class="news-grid">
+      <% newsHighlights.forEach(function (item, index) { %>
+        <article class="news-card" data-reveal data-delay="<%= index % 4 %>">
+          <img src="<%= item.image %>" alt="<%= item.title %>" loading="lazy">
+          <div class="news-content">
+            <p class="news-date"><%= item.date %></p>
+            <h3><%= item.title %></h3>
+            <p><%= item.text %></p>
+            <a href="<%= item.link %>">Mehr erfahren</a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+
+    <% if (showSectionActions) { %>
+      <div class="section-actions" data-reveal>
+        <a class="btn btn-primary" href="./aktuelles.html">Zur Unterseite Aktuelles</a>
+        <a class="btn btn-light" href="./mitteilungen-aus-dem-jahr-2026.html">Zu den Mitteilungen 2026</a>
+      </div>
+    <% } %>
+  </div>
+</section>

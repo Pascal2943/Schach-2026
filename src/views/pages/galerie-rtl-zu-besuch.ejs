@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Galerie RTL zu Besuch', description: 'Album-Unterseite fuer den Medienbesuch von RTL im neuen Galerie-System.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const albumPage = galleryAlbumPages['rtl-zu-besuch']; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Bilder-Galerie', href: './bilder-galerie.html' },
+        { label: albumPage.title }
+      ],
+      kicker: 'Bilder-Galerie',
+      pageHeading: albumPage.title,
+      pageIntro: albumPage.intro,
+      pageActions: [
+        { label: 'Zur Galerie', href: './bilder-galerie.html', className: 'btn btn-primary' },
+        { label: 'Zu Aktuelles', href: './aktuelles.html', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: 'Albumprofil',
+      pageMetaItems: [
+        { label: 'Fokus', value: albumPage.highlight },
+        { label: 'Bilder', value: albumPage.images.length + ' Motive' },
+        { label: 'Thema', value: 'Oeffentlichkeit und Nachwuchsarbeit' }
+      ],
+      pageMetaNote: 'Medienauftritte waren auf der alten Seite eigenstaendige Eintraege. Diese Seite bildet das als neue Album-Unterseite nach.'
+    }); %>
+
+    <%- include('../partials/page/gallery-album', { albumPage: albumPage }); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

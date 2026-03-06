@@ -1,0 +1,42 @@
+.logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 1rem 1.75rem;
+  background-color: $white;
+  box-shadow: 0 12px 25px rgba($black, 0.12);
+  z-index: map-get($zindex, logo);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+
+  h1 {
+    margin: 0;
+    color: $primary;
+    font-family: $font-family-headline;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    font-weight: 400;
+
+    strong {
+      color: $secondary;
+      font-weight: 800;
+    }
+  }
+
+  .menu-open & {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  @include media-breakpoint-down('md') {
+    top: 1rem;
+    left: 1rem;
+    padding: 0.65rem 1rem;
+    border-radius: 6px;
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+    }
+  }
+}

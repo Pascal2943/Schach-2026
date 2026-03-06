@@ -1,0 +1,44 @@
+# System files
+# ------------
+Icon
+.DS_Store
+.DS_Store?
+
+# Git
+# ---------------
+!.keep
+!.gitkeep
+
+# Temporary files
+# ---------------
+node_modules/
+
+# Generated files
+# ---------------
+public/*.html
+public/css/*
+!public/css/.keep
+public/js/*
+!public/js/.keep
+
+# Lock files
+# ---------------
+.lock
+package-lock.json
+
+# Editors
+# ---------------
+*.sublime-project
+*.sublime-workspace
+./.vscode
+./.idea
+.editorconfig
+
+# Securtiy files (configs etc.)
+# ---------------
+*.sh
+.env
+
+# Archive
+
+Archiv/

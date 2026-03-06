@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Anmeldung 5. Blitz-Marathon', description: 'Informations- und Kontaktseite fuer die Anmeldung zum 5. 24 Stunden Koenigsjaeger Blitz-Marathon.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const heroContent = pageHeroContent.registration; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: '5. 24 Stunden Blitz-Marathon', href: marathon.page },
+        { label: 'Anmeldung' }
+      ],
+      kicker: heroContent.kicker,
+      pageHeading: heroContent.title,
+      pageIntro: heroContent.intro,
+      pageActions: [
+        { label: 'E-Mail starten', href: 'mailto:blitz-marathon@koenigsjaeger.email?subject=Anmeldung%205.%20Blitz-Marathon', className: 'btn btn-primary' },
+        { label: 'Zur Eventseite', href: marathon.page, className: 'btn btn-light' }
+      ],
+      pageMetaTitle: heroContent.meta_title,
+      pageMetaItems: heroContent.meta_items,
+      pageMetaNote: 'Die bisherige Formularseite wird als klare Kontakt- und Informationsseite im neuen System nachgebildet.'
+    }); %>
+
+    <%- include('../partials/page/registration-detail'); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

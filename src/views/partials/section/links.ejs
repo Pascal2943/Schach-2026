@@ -1,0 +1,29 @@
+<%
+  const showSectionActions = typeof includeSectionActions === 'undefined' ? true : includeSectionActions;
+%>
+<section class="section section-links" id="links">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Linkliste</p>
+        <h2 class="section-title">Externe Schachressourcen</h2>
+      </div>
+      <p class="section-intro">Uebernommen aus der bisherigen Linkliste: Verbaende, Datenbanken, Medien und Einstiegsressourcen fuer Kinder.</p>
+    </header>
+
+    <div class="links-grid">
+      <% externalLinks.forEach(function (entry, index) { %>
+        <a class="resource-card" href="<%= entry.url %>" target="_blank" rel="noopener" data-reveal data-delay="<%= index % 4 %>">
+          <h3><%= entry.label %></h3>
+          <p><%= entry.url %></p>
+        </a>
+      <% }); %>
+    </div>
+
+    <% if (showSectionActions) { %>
+      <div class="section-actions" data-reveal>
+        <a class="btn btn-primary" href="./linkliste.html">Linkliste als Seite</a>
+      </div>
+    <% } %>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section class="section section-compact">
+  <div class="container">
+    <div class="detail-grid">
+      <% marathonFacts.forEach(function (fact, index) { %>
+        <article class="panel detail-card" data-reveal data-delay="<%= index % 3 %>">
+          <span><%= fact.label %></span>
+          <strong><%= fact.value %></strong>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Naechste Schritte</h3>
+        <ul class="archive-bullet-list">
+          <% registrationChecklist.forEach(function (item) { %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Direkter Zugriff</h3>
+        <div class="archive-actions">
+          <a class="btn btn-primary" href="<%= marathon.registration %>">Zur Anmeldung</a>
+          <a class="btn btn-light" href="<%= marathon.announcement %>" target="_blank" rel="noopener">Ausschreibung</a>
+          <a class="btn btn-light" href="<%= marathon.participants %>" target="_blank" rel="noopener">Teilnehmerliste</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

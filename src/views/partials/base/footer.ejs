@@ -1,0 +1,53 @@
+<%
+  const footerNavPrefix = typeof isSubpage !== 'undefined' && isSubpage ? './index.html' : '';
+  const getFooterHref = function (item) {
+    if (item.href) {
+      return item.href;
+    }
+    return footerNavPrefix + '#' + item.id;
+  };
+%>
+<footer class="site-footer" id="kontakt" data-reveal>
+  <div class="container footer-grid">
+    <section class="footer-brand-block">
+      <h2><%= contact.club %></h2>
+      <p>Training: <%= contact.training %><br><%= contact.venue %><br><%= contact.address %></p>
+      <ul class="contact-list">
+        <li><a href="tel:<%= contact.phone_link %>"><%= contact.phone %></a></li>
+        <li><a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
+        <li><a href="<%= contact.dwz_link %>" target="_blank" rel="noopener">DWZ-Datenbank</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Vorstand (Auszug)</h3>
+      <ul class="board-list">
+        <% boardMembers.forEach(function (member) { %>
+          <li>
+            <span><%= member.role %></span>
+            <strong><%= member.name %></strong>
+          </li>
+        <% }); %>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Schnellzugriff</h3>
+      <ul class="footer-links">
+        <% navigation.forEach(function (item) { %>
+          <li><a href="<%= getFooterHref(item) %>"><%= item.label %></a></li>
+        <% }); %>
+      </ul>
+      <div class="legal-links">
+        <a href="./impressum-haftungsausschluss.html">Impressum</a>
+        <a href="./datenschutz.html">Datenschutz</a>
+      </div>
+    </section>
+  </div>
+  <div class="footer-line">
+    <div class="container">
+      <p>&copy; <%= new Date().getFullYear() %> Schachklub Koenigsjaeger Hungen e.V.</p>
+    </div>
+  </div>
+</footer>
+<script src="./js/app.js?ts=<%= new Date().getTime() %>"></script>

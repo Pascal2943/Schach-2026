@@ -1,0 +1,986 @@
+<%
+site_config = {
+  title: 'Schachklub Koenigsjaeger Hungen e.V.',
+  description: 'Neuer EJS-Auftritt fuer den Schachklub Koenigsjaeger Hungen mit modernen Bereichen fuer Aktuelles, Training, Saison, Galerie, Archiv und Kontakt.',
+  url: 'https://koenigsjaeger.email',
+  og_image: '/images/chess/hero-club.jpg',
+  subtitle: 'Schach in Hungen'
+};
+
+contact = {
+  club: 'Schachklub Koenigsjaeger Hungen e.V.',
+  venue: 'Kulturzentrum Hungen (Dachgeschoss)',
+  address: '35410 Hungen',
+  training: 'Freitags, 17.30 bis 20.30 Uhr',
+  phone: '01573-2112012',
+  phone_link: '015732112012',
+  email: 'info@koenigsjaeger.email',
+  dwz_link: 'http://www.schachbund.de/verein.html?zps=55043'
+};
+
+navigationGroups = [
+  {
+    label: 'Start',
+    href: './index.html'
+  },
+  {
+    label: 'Verein',
+    items: [
+      { label: 'Aktuelles', href: './aktuelles.html', description: 'News, Mitteilungen und Vereinsprofil' },
+      { label: 'Trainingszeiten', href: './trainingszeiten.html', description: 'Freitags im Kulturzentrum Hungen' }
+    ]
+  },
+  {
+    label: 'Spielbetrieb',
+    items: [
+      { label: 'Saison 2025/2026', href: './saison-2025-2026.html', description: 'Liga, Ergebnisse und Spieltage' },
+      { label: 'Blitz-Marathon', href: './blitz-marathon.html', description: 'Turnierseite, Ausschreibung und Anmeldung' }
+    ]
+  },
+  {
+    label: 'Medien & Archiv',
+    items: [
+      { label: 'Bilder-Galerie', href: './bilder-galerie.html', description: 'Aktuelle Alben und Ereignisfotos' },
+      { label: 'Archiv', href: './archiv.html', description: 'Mitteilungen nach Jahren und Legacy-Struktur' },
+      { label: 'Presseberichte', href: './presseberichte.html', description: 'Externe Berichte ueber den Verein' }
+    ]
+  },
+  {
+    label: 'Service',
+    items: [
+      { label: 'Linkliste', href: './linkliste.html', description: 'Verbaende, Datenbanken und Ressourcen' },
+      { label: 'Kontakt', href: './index.html#kontakt', description: 'Vorstand, Training und Einstieg' }
+    ]
+  }
+];
+
+navigation = navigationGroups.reduce(function (items, group) {
+  if (group.items && group.items.length) {
+    return items.concat(group.items.map(function (item) {
+      return {
+        label: item.label,
+        href: item.href
+      };
+    }));
+  }
+
+  return items.concat([
+    {
+      label: group.label,
+      href: group.href
+    }
+  ]);
+}, []);
+
+hero = {
+  eyebrow: 'Aktuelles aus Hungen',
+  title: 'Junge Talente, starke Jugendarbeit und Schach fuer alle Generationen.',
+  text: 'Der Schachklub Koenigsjaeger Hungen verbindet leistungsorientiertes Training mit offener Vereinskultur. Ob Einsteiger, Jugendspieler oder erfahrene Turnierspieler: Alle sind willkommen.',
+  image: '/images/chess/hero-club.jpg'
+};
+
+heroStats = [
+  { value: '824057+', label: 'Besucher auf der bisherigen Vereinsseite' },
+  { value: '20+', label: 'Kinder und Jugendliche pro Trainingsabend' },
+  { value: '4', label: 'Trainer im Abendbetrieb und in Kursen' },
+  { value: '2', label: 'Mannschaften in Bezirksliga und Kreisklasse B' }
+];
+
+clubValues = [
+  {
+    title: 'Offen fuer alle',
+    text: 'Jung oder Alt, Anfaenger oder Fortgeschrittene: Das Training ist bewusst niederschwellig aufgebaut.'
+  },
+  {
+    title: 'Klare Haltung',
+    text: 'Der Verein positioniert sich klar gegen Rassismus, Diskriminierung und Intoleranz.'
+  },
+  {
+    title: 'Moderne Ausbildung',
+    text: 'Digitale Hilfsmittel, strukturierte Kurse und Einzelbetreuung sorgen fuer messbare Fortschritte.'
+  },
+  {
+    title: 'Nachhaltige Entwicklung',
+    text: 'Mitgliedsbeitraege und Foerderungen fliessen direkt in Jugend- und Vereinsarbeit.'
+  }
+];
+
+newsHighlights = [
+  {
+    date: '03.01.2026',
+    title: 'Teilnahme am Foerder-Wettbewerb "Vereinsliebe"',
+    text: 'Mitteilung aus dem Vereinsjahr 2026: Fokus auf Nachwuchsfoerderung und stabile Vereinsentwicklung.',
+    image: '/images/chess/event-verein.jpg',
+    link: 'https://www.vb-mittelhessen.de/meine-bank/engagement/vereinsliebe.html'
+  },
+  {
+    date: '20.02.2026',
+    title: 'Schach-Talente in Bad Nauheim erfolgreich',
+    text: 'Erfolgreiche Turnierauftritte in U8, U10 und U12. Das Nachwuchsprogramm zeigt Wirkung.',
+    image: '/images/chess/event-team.jpg',
+    link: './mitteilungen-aus-dem-jahr-2026.html#entry-2026-02-14'
+  },
+  {
+    date: '14.02.2025',
+    title: 'RTL Hessen zu Besuch',
+    text: 'Die Sichtbarkeit des Vereins waechst durch Medienpraesenz, Jugenderfolge und kontinuierliche Arbeit.',
+    image: '/images/chess/event-rtl.jpg',
+    link: './galerie-rtl-zu-besuch.html'
+  },
+  {
+    date: '26.-27.06.2026',
+    title: '5. 24 Stunden Koenigsjaeger Blitz-Marathon',
+    text: 'Ein zentrales Vereinsevent mit Ausschreibung, Teilnehmerliste und offener Anmeldung.',
+    image: '/images/chess/event-marathon.jpg',
+    link: './blitz-marathon.html'
+  }
+];
+
+weeklySchedule = [
+  { date: '06.03.2026', time: '17.30 bis 20.30 Uhr', item: 'Allgemeines Training' },
+  { date: '', time: '17.45 bis 18.15 Uhr', item: 'Kurs A' },
+  { date: '', time: '18.30 bis 19.00 Uhr', item: 'Kurs B' },
+  { date: '08.03.2026', time: 'Bezirksliga', item: 'SK Koenigsjaeger Hungen I - FTV 1860 III' },
+  { date: '', time: 'Kreisklasse B', item: 'SK Koenigsjaeger Hungen II - TG Bornheim I' },
+  { date: '13.03.2026', time: 'Hinweis', item: 'Kein Training' },
+  { date: '20.03.2026', time: '17.30 bis 20.30 Uhr', item: 'Allgemeines Training' }
+];
+
+trainingCourses = [
+  'Allgemeines Vereinstraining',
+  'Kurs A (Grundlagen und Pattern)',
+  'Kurs B (Taktik und Endspiele)',
+  'Freies Spiel + Analyse'
+];
+
+trainers = [
+  {
+    role: 'Jugendleiter Kinderschach',
+    name: 'Pascal Hoppe',
+    email: 'jugendleiter@koenigsjaeger.email'
+  },
+  {
+    role: 'Jugendleiter Jugendschach',
+    name: 'Mathias Eckhoff',
+    email: 'jugendleiter@koenigsjaeger.email'
+  }
+];
+
+leagueLinks = [
+  {
+    league: 'Hessenliga',
+    table_url: 'https://hsv-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Hessen+25%2F26&group=4379',
+    oracle_url: 'https://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=HSV_HL'
+  },
+  {
+    league: 'Verbandsliga Nord',
+    table_url: 'https://hsv-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Hessen+25%2F26&group=4367',
+    oracle_url: 'https://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=HSV_VLN'
+  },
+  {
+    league: 'Landesklasse Ost',
+    table_url: 'https://hsv-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Hessen+25%2F26&group=4376',
+    oracle_url: 'https://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=HSV_LKO'
+  },
+  {
+    league: 'Bezirksoberliga',
+    table_url: 'https://hsv-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Frankfurt+25%2F26&group=4366',
+    oracle_url: 'https://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=BEZ5_BZO'
+  },
+  {
+    league: 'Bezirksliga',
+    table_url: 'https://hsv-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Frankfurt+25%2F26&group=4394',
+    oracle_url: 'https://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=BEZ5_BZL'
+  },
+  {
+    league: 'Kreisklasse B',
+    table_url: 'https://hsv-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Frankfurt+25%2F26&group=4781',
+    oracle_url: 'https://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=BEZ5_KRKB'
+  }
+];
+
+seasonResults = [
+  { round: '1', date: '14.09.2025', league: 'Bezirksliga', home: 'SC Bergen-Enkheim I', away: 'SK Hungen I', result: '6,5 : 1,5' },
+  { round: '1', date: '14.09.2025', league: 'Kreisklasse B', home: 'SV Ffm. Griesheim III', away: 'SK Hungen II', result: '3,0 : 1,0' },
+  { round: '2', date: '28.09.2025', league: 'Bezirksliga', home: 'SK Hungen I', away: 'Sfr. Frankfurt I', result: '1,5 : 6,5' },
+  { round: '2', date: '28.09.2025', league: 'Kreisklasse B', home: 'SK Hungen II', away: 'SC Bergen-Enkheim III', result: '3,0 : 1,0' },
+  { round: '3', date: '26.10.2025', league: 'Bezirksliga', home: 'KS Karben I', away: 'SK Hungen I', result: '7,0 : 1,0' },
+  { round: '3', date: '26.10.2025', league: 'Kreisklasse B', home: 'SV Frankfurt Nord V', away: 'SK Hungen II', result: '3,0 : 1,0' },
+  { round: '4', date: '09.11.2025', league: 'Bezirksliga', home: 'SK Hungen I', away: 'SK Bad Homburg IV', result: '2,5 : 5,5' },
+  { round: '4', date: '09.11.2025', league: 'Kreisklasse B', home: 'SK Hungen II', away: 'KS Karben II', result: '1,0 : 3,0' },
+  { round: '5', date: '14.12.2025', league: 'Bezirksliga', home: 'SC Bad Nauheim III', away: 'SK Hungen I', result: '5,5 : 2,5' },
+  { round: '5', date: '14.12.2025', league: 'Kreisklasse B', home: 'SC Bad Nauheim VI', away: 'SK Hungen II', result: '1,5 : 2,5' },
+  { round: '6', date: '01.02.2026', league: 'Bezirksliga', home: 'Blindenschachklub Ffm.', away: 'SK Hungen I', result: '3,5 : 4,5' },
+  { round: '6', date: '01.02.2026', league: 'Kreisklasse B', home: 'Niederrader TG II', away: 'SK Hungen II', result: '0,5 : 3,5' }
+];
+
+marathon = {
+  title: '5. 24 Stunden Koenigsjaeger Blitz-Marathon',
+  runtime: '26.06.2026 (18.00 Uhr) bis 27.06.2026 (18.00 Uhr)',
+  description: 'Das Event vereint Langstrecken-Blitzschach, Vereinskultur und Nachwuchsfokus in einem offenen Format mit separater Ausschreibung und Teilnehmerliste.',
+  announcement: '/files/blitz-marathon-2026.pdf',
+  participants: 'https://file1.hpage.com/004838/88/html/24_stunden_blitz_marathon_2026-teil.html',
+  registration: './anmeldung-5-blitz-marathon.html',
+  page: './blitz-marathon.html'
+};
+
+galleryImages = [
+  { src: '/images/chess/gallery-01.jpg', alt: 'Vereinsabend 2026', label: 'Saison 2026' },
+  { src: '/images/chess/gallery-02.jpg', alt: 'Turniermoment 2026', label: 'Saison 2026' },
+  { src: '/images/chess/gallery-03.jpg', alt: 'Partieanalyse im Team', label: 'Training' },
+  { src: '/images/chess/gallery-04.jpg', alt: 'Jugendturnier im Verein', label: 'Jugend' },
+  { src: '/images/chess/gallery-05.jpg', alt: 'Siegerehrung', label: 'Turnier' },
+  { src: '/images/chess/gallery-06.jpg', alt: 'Wettkampfaufnahme', label: 'Liga' },
+  { src: '/images/chess/gallery-07.jpg', alt: 'Schachbrett Nahaufnahme', label: 'Blitz' },
+  { src: '/images/chess/gallery-08.jpg', alt: 'Gemeinschaftsbild', label: 'Verein' }
+];
+
+galleryAlbumPages = {
+  'weihnachtsfeier-2025': {
+    href: './galerie-weihnachtsfeier-2025.html',
+    title: 'Weihnachtsfeier 2025',
+    intro: 'Die alte Website fuehrte jede groessere Veranstaltung als eigene Galerie. Diese Unterseite verdichtet die Weihnachtsfeier als Vereinsabend mit Rekordbeteiligung, Gemeinschaft und Jahresabschluss.',
+    highlight: 'Gemeinschaft, Jahresabschluss und Vereinskultur',
+    images: [galleryImages[7], galleryImages[4], galleryImages[0], galleryImages[2]]
+  },
+  'saison-2026': {
+    href: './galerie-saison-2026.html',
+    title: 'Saison 2026',
+    intro: 'Die Saisongalerie nimmt die laufende Spielzeit als Bildstrecke auf. Der Fokus liegt auf Mannschaftsbetrieb, Training und Wettkampfsaal.',
+    highlight: 'Spielbetrieb, Training und Ligaalltag',
+    images: [galleryImages[0], galleryImages[1], galleryImages[5], galleryImages[2]]
+  },
+  'vereinsmeisterschaft-2025': {
+    href: './galerie-vereinsmeisterschaft-2025.html',
+    title: 'Vereinsmeisterschaft 2025',
+    intro: 'Wie auf der Legacy-Seite bekommt die Vereinsmeisterschaft eine eigene Unterseite. Sie betont interne Titelkaempfe, Analysen und die sportliche Tiefe des Vereins.',
+    highlight: 'Interne Titel und Leistungsentwicklung',
+    images: [galleryImages[4], galleryImages[2], galleryImages[5], galleryImages[7]]
+  },
+  'blitz-marathon-2025': {
+    href: './galerie-blitz-marathon-2025.html',
+    title: 'Blitz-Marathon 2025',
+    intro: 'Der Blitz-Marathon war auf der alten Seite nicht nur Ausschreibung, sondern auch Bildereignis. Die neue Unterseite greift diese Verbindung aus Event und Bilddokumentation auf.',
+    highlight: '24 Stunden Turnierformat und Eventatmosphaere',
+    images: [galleryImages[6], galleryImages[5], galleryImages[4], galleryImages[1]]
+  },
+  'rtl-zu-besuch': {
+    href: './galerie-rtl-zu-besuch.html',
+    title: 'RTL zu Besuch',
+    intro: 'Medienbesuche wurden im Altbestand als eigene Galerieabende gefuehrt. Diese Unterseite zeigt sie als Schnittstelle von Verein, Oeffentlichkeit und Nachwuchsarbeit.',
+    highlight: 'Medienpraesenz und Vereinsprofil',
+    images: [galleryImages[7], galleryImages[1], galleryImages[3], galleryImages[0]]
+  }
+};
+
+galleryAlbums = [
+  {
+    title: 'Weihnachtsfeier 2025',
+    href: galleryAlbumPages['weihnachtsfeier-2025'].href,
+    description: 'Vereinsabend mit Rekordbeteiligung'
+  },
+  {
+    title: 'Saison 2026',
+    href: galleryAlbumPages['saison-2026'].href,
+    description: 'Bilder aus Liga, Training und Analyse'
+  },
+  {
+    title: 'Vereinsmeisterschaft 2025',
+    href: galleryAlbumPages['vereinsmeisterschaft-2025'].href,
+    description: 'Interner Titelkampf im neuen Raster'
+  },
+  {
+    title: 'Blitz-Marathon 2025',
+    href: galleryAlbumPages['blitz-marathon-2025'].href,
+    description: 'Langstrecken-Blitz als eigener Bildstrang'
+  },
+  {
+    title: 'RTL zu Besuch',
+    href: galleryAlbumPages['rtl-zu-besuch'].href,
+    description: 'Medienpraesenz und Vereinsprofil'
+  }
+];
+
+galleryLegacyGroups = [
+  'Vorwort zu den Bilder-Galerien',
+  'Weihnachtsfeier 2025',
+  '2026',
+  '2025',
+  'Vereinsmeisterschaft 2025',
+  'Blitz-Marathon 2025',
+  'RTL zu Besuch',
+  '2024 bis 2012'
+];
+
+archiveYearPages = {
+  '2026': {
+    year: '2026',
+    href: './mitteilungen-aus-dem-jahr-2026.html',
+    title: 'Mitteilungen aus dem Jahr 2026',
+    blurb: 'Digitalisierung, Foerderung und Jugendturniere praegen den Jahresauftakt.',
+    intro: 'Die alte Jahresseite 2026 war streng chronologisch aufgebaut. Diese Unterseite uebernimmt das Prinzip und verdichtet die wichtigsten Themen aus der Legacy-Seite in einem lesbaren Kartenlayout.',
+    focus: 'Digitalisierung, Foerderung und Jugendturniere',
+    period: '01.01.2026 bis 14.02.2026',
+    note: 'Kuratierte Auswahl auf Basis der HTTrack-Spiegelung unter Archiv/schach.',
+    entries: [
+      {
+        id: 'entry-2026-02-14',
+        date: '14.02.2026',
+        title: 'Turniererfolge in Bad Nauheim',
+        text: 'Mehrere Vereinskinder sammelten beim Faschingsturnier externe Spielpraxis. Der Beitrag dokumentiert die Breite des Nachwuchses und starke Platzierungen in mehreren Altersklassen.'
+      },
+      {
+        id: 'entry-2026-02-01',
+        date: '01.02.2026',
+        title: 'Siege fuer die Koenigsjaeger-Mannschaften',
+        text: 'Der Spieltag in Bezirksliga und Kreisklasse wird als Befreiungsschlag beschrieben. Besonders hervorgehoben werden Jugendspieler, Teamstabilitaet und ein mannschaftsdienlicher Auftritt an allen Brettern.'
+      },
+      {
+        id: 'entry-2026-01-23',
+        date: '23.01.2026',
+        title: 'Neues Koenigsjaeger-Zeitalter',
+        text: 'Die Mitteilung markiert den Ausbau von Analyse, Einzeltraining und digital unterstuetztem Unterricht. Der Verein positioniert die Jugendarbeit als modernen Ausbildungsweg mit klarer Struktur.'
+      },
+      {
+        id: 'entry-2026-01-03',
+        date: '03.01.2026',
+        title: 'Teilnahme am Foerder-Wettbewerb: Vereinsliebe',
+        text: 'Der Wettbewerb wird als Chance fuer Sichtbarkeit, Reichweite und weitere Unterstuetzung der Nachwuchsarbeit genutzt. Die Legacy-Seite verweist direkt auf die externe Kampagnenseite.'
+      },
+      {
+        id: 'entry-2026-01-02',
+        date: '02.01.2026',
+        title: 'Digitales Zeitalter beginnt!',
+        text: 'Dank Spenden und Sachleistungen koennen Beamer, aktuelle Schachsoftware und neue Trainingsformate eingefuehrt werden. Die Meldung verbindet Infrastruktur mit einem klaren Leistungsversprechen fuer Kinder und Jugendliche.'
+      }
+    ]
+  },
+  '2025': {
+    year: '2025',
+    href: './mitteilungen-aus-dem-jahr-2025.html',
+    title: 'Mitteilungen aus dem Jahr 2025',
+    blurb: 'Turniere, Spenden, Vereinsfeste und neue Veranstaltungsformate strukturieren das Jahr.',
+    intro: 'Die Jahresseite 2025 ist deutlich dichter als die aktuelle Startseite und verbindet Ligaalltag, Veranstaltungen und Foerderthemen. Hier werden die wiederkehrenden Themenfelder als kuratierte Auswahl sichtbar gemacht.',
+    focus: 'Vereinsfeste, Spenden, Turniere und Mannschaftsbetrieb',
+    period: '14.06.2025 bis 14.12.2025',
+    note: 'Die Auswahl bildet die Struktur der alten Jahresseite ab, nicht den vollstaendigen Inhaltsimport.',
+    entries: [
+      {
+        id: 'entry-2025-12-14',
+        date: '14.12.2025',
+        title: 'Sieg und Niederlage fuer die Koenigsjaeger-Teams',
+        text: 'Die Legacy-Seite hielt Mannschaftswochenenden sehr detailliert fest. Dieser Eintrag steht fuer die enge Verzahnung von Bezirksliga, Kreisklasse und Nachwuchseinsatz.'
+      },
+      {
+        id: 'entry-2025-11-22',
+        date: '22.11.2025',
+        title: 'Spende vom Seniorenbeirat der Stadt Hungen',
+        text: 'Foerderung und lokale Vernetzung sind ein zentrales Motiv der Jahresseite. Der Beitrag zeigt, wie kommunale Unterstuetzung direkt in Jugend- und Vereinsarbeit einfliesst.'
+      },
+      {
+        id: 'entry-2025-11-07',
+        date: '07.11.2025',
+        title: 'Schach-Biathlon 3. Runde',
+        text: 'Mit dem Schach-Biathlon taucht ein experimentelles Vereinsformat auf, das Schnellschach, Blitz und Ranglistenlogik miteinander verbindet. Die alte Seite verlinkte zu Paarungen und Tabellen pro Runde.'
+      },
+      {
+        id: 'entry-2025-09-06',
+        date: '06.09.2025',
+        title: 'Levi Poetter gewinnt 1. Koenigsjaeger ABC Cup',
+        text: 'Der ABC Cup unterstreicht die interne Nachwuchsfoerderung. Der Beitrag setzt den Fokus auf Einstiegsturniere und kindgerechte Leistungsentwicklung.'
+      },
+      {
+        id: 'entry-2025-08-24',
+        date: '24.08.2025',
+        title: 'FM Bayastan Sydykov gewinnt das 1. Schaeferschach-Open',
+        text: 'Mit dem Schaeferschach-Open ragt ein offenes Turnierformat aus dem Vereinskalender heraus. Die Jahresseite dokumentiert damit auch ueberregionale Sichtbarkeit.'
+      },
+      {
+        id: 'entry-2025-06-14',
+        date: '14.06.2025',
+        title: 'JUZ-Sommerfest mit Koenigsjaeger-Beteiligung',
+        text: 'Nicht nur Wettkampf, sondern Praesenz im Stadtleben gehoert zur alten Seitenlogik. Das Sommerfest steht fuer niedrigschwellige Vereinsarbeit und oeffentliche Kontaktpunkte.'
+      }
+    ]
+  },
+  '2024': {
+    year: '2024',
+    href: './mitteilungen-aus-dem-jahr-2024.html',
+    title: 'Mitteilungen aus dem Jahr 2024',
+    blurb: 'Mitternachtsblitz, Ligaspiele und Medienpraesenz praegen den Rueckblick.',
+    intro: 'Die Jahresseite 2024 zeigt den Verein in einer Mischung aus Ligabetrieb, Eventformaten und medialer Sichtbarkeit. Die Auswahl macht diese drei Achsen explizit.',
+    focus: 'Ligabetrieb, Mitternachtsblitz und Medienpraesenz',
+    period: '23.09.2024 bis 13.12.2024',
+    note: 'Die Themen stammen direkt aus den archivierten Jahresueberschriften der Legacy-Seite.',
+    entries: [
+      {
+        id: 'entry-2024-12-13',
+        date: '13.12.2024',
+        title: 'Pascal Hoppe gewinnt das Mitternachtsblitz-Turnier',
+        text: 'Die Legacy-Seite nutzt das Mitternachtsblitz-Format als wiederkehrendes Erzaehlmotiv. Der Eintrag zeigt, wie interne Turniere als kontinuierlicher Aktivitaetsnachweis dienen.'
+      },
+      {
+        id: 'entry-2024-12-08',
+        date: '08.12.2024',
+        title: 'Bezirksklasse: Niederlage gegen SK Bad Homburg IV',
+        text: 'Neben Erfolgen werden auch Rueckschlaege transparent dokumentiert. Das Archiv bleibt damit nah am realen Mannschaftsbetrieb und seinen Lernschleifen.'
+      },
+      {
+        id: 'entry-2024-11-03',
+        date: '03.11.2024',
+        title: 'Niederlage in der Bezirksliga gegen SV Oberursel V',
+        text: 'Die Mitteilung zeigt den Anspruch, Ligaergebnisse nicht nur zu sammeln, sondern als fortlaufende Vereinsgeschichte zu erzaehlen.'
+      },
+      {
+        id: 'entry-2024-10-07',
+        date: '07.10.2024',
+        title: '8jaehriges Jubilaeum: Die Koenigsjaeger im ZDF',
+        text: 'Der Medienbezug wird als Meilenstein inszeniert. Der Beitrag steht fuer den Wunsch, Vereinsarbeit auch ausserhalb der Schachszene sichtbar zu machen.'
+      },
+      {
+        id: 'entry-2024-09-29',
+        date: '29.09.2024',
+        title: 'Erfolgsstory von Levi Poetter geht weiter',
+        text: 'Der Nachwuchs wird in der alten Seite personalisiert und ueber mehrere Jahre hinweg begleitet. Diese Kontinuitaet ist ein zentrales Archivmotiv.'
+      },
+      {
+        id: 'entry-2024-09-23',
+        date: '23.09.2024',
+        title: 'Wir schlagen zurueck!',
+        text: 'Schon die Titel arbeiten mit klarer Dramaturgie. Die Jahresseite nutzt solche Meldungen, um Spannung und Momentum im Mannschaftsbetrieb aufzubauen.'
+      }
+    ]
+  },
+  '2023': {
+    year: '2023',
+    href: './mitteilungen-aus-dem-jahr-2023.html',
+    title: 'Mitteilungen aus dem Jahr 2023',
+    blurb: 'Vereinsmeisterschaft, Tabellenfuehrung und Sonderformate schieben das Jahr an.',
+    intro: 'Das Archivjahr 2023 verbindet sportliche Stabilitaet mit Vereinskultur. Liga, interne Titelkaempfe und thematische Abende stehen gleichberechtigt nebeneinander.',
+    focus: 'Bezirksklasse, Vereinsmeisterschaft und Vereinskultur',
+    period: '10.09.2023 bis 22.12.2023',
+    note: 'Die Eintraege spiegeln die markantesten Ueberschriften der alten Jahresseite wider.',
+    entries: [
+      {
+        id: 'entry-2023-12-22',
+        date: '22.12.2023',
+        title: 'Koenigsjaeger des Jahres',
+        text: 'Der Jahresabschluss betont Anerkennung und interne Wertschaetzung. Die alte Seite verankert damit Leistung, Ehrenamt und Zusammenhalt in einer gemeinsamen Erzaehlung.'
+      },
+      {
+        id: 'entry-2023-12-17',
+        date: '17.12.2023',
+        title: 'Bezirksklasse Frankfurt: Platz an der Sonne verteidigt',
+        text: 'Die Tabellenlage wird deutlich als Erfolgsgeschichte inszeniert. Ligaergebnisse dienen dabei als Messpunkt fuer die Entwicklung des Vereins.'
+      },
+      {
+        id: 'entry-2023-12-08',
+        date: '08.12.2023',
+        title: '2 neue Vereinsmeister: Nikolai Klassen und Jannes Butzin',
+        text: 'Interne Titel und Wettkaempfe haben in der Legacy-Struktur ein hohes Gewicht. Sie ergaenzen den Mannschaftsbetrieb um vereinsinterne Leistungsmarker.'
+      },
+      {
+        id: 'entry-2023-11-05',
+        date: '05.11.2023',
+        title: 'Tabellenfuehrung verteidigt! 5:1 Sieg gegen SK Giessen III',
+        text: 'Der Beitrag steht fuer die enge Verbindung von Ergebnismeldung und Selbstvergewisserung. Die Jahresseite baut ueber solche Meldungen ein sportliches Narrativ auf.'
+      },
+      {
+        id: 'entry-2023-11-03',
+        date: '03.11.2023',
+        title: 'Halloween-Schach',
+        text: 'Neben Wettkampf findet auch thematische Vereinskultur Platz im Archiv. Solche Formate machen die Seite fuer Eltern, Kinder und Interessierte anschlussfaehig.'
+      },
+      {
+        id: 'entry-2023-10-15',
+        date: '15.10.2023',
+        title: 'Der naechste Streich: Sieg gegen Makkabi Frankfurt',
+        text: 'Der Titel zeigt das typische Wording der alten Seite: selbstbewusst, nahbar und klar vereinszentriert. Genau diese Tonalitaet wird mit der neuen Struktur lesbar gehalten.'
+      }
+    ]
+  },
+  '2022': {
+    year: '2022',
+    href: './mitteilungen-aus-dem-jahr-2022.html',
+    title: 'Mitteilungen aus dem Jahr 2022',
+    blurb: 'Jubilaeum, Jugendtitel und ein starker Ligastart bestimmen das Archivbild.',
+    intro: '2022 ist im Altbestand ein Jahr des Aufbruchs. Jubilaeum, Jugendtitel und sportliche Stabilisierung laufen auf der Jahresseite sichtbar zusammen.',
+    focus: 'Jubilaeum, Jugendtitel und Bezirksklasse',
+    period: '20.08.2022 bis 19.12.2022',
+    note: 'Die Zusammenfassung uebernimmt die Struktur des alten Jahresarchivs in verdichteter Form.',
+    entries: [
+      {
+        id: 'entry-2022-12-19',
+        date: '19.12.2022',
+        title: 'Levi Poetter einer der besten Spieler Deutschlands (U6) und bester Hesse (U6)',
+        text: 'Der Beitrag steht exemplarisch fuer die starke Personalisierung der Nachwuchserfolge. Die Legacy-Seite macht Jugendleistung zu einem Kern des Vereinsprofils.'
+      },
+      {
+        id: 'entry-2022-11-06',
+        date: '06.11.2022',
+        title: 'Bezirksklasse Frankfurt: Erfolgswelle haelt weiterhin an',
+        text: 'Ligaergebnisse werden als Entwicklungslinie ueber die gesamte Saison erzaehlt. Erfolg wird dabei nicht nur gemeldet, sondern als Momentum aufgeladen.'
+      },
+      {
+        id: 'entry-2022-10-01',
+        date: '01.10.2022',
+        title: 'Zweiter Bezirksmeister-Titel fuer Levi Poetter',
+        text: 'Die Mitteilung verbindet Jugendfoerderung mit regionaler Strahlkraft. Einzelne Titel werden bewusst als Beleg fuer die Vereinsarbeit eingesetzt.'
+      },
+      {
+        id: 'entry-2022-09-11',
+        date: '11.09.2022',
+        title: 'Saison-Auftakt nach Mass: Wendehammer wurden ausgepackt!',
+        text: 'Die Jahresseite transportiert fruehe Saisonspiele mit viel Vereinsrhetorik. Damit entsteht ein klarer Startpunkt fuer die sportliche Geschichte des Jahres.'
+      },
+      {
+        id: 'entry-2022-09-04',
+        date: '04.09.2022',
+        title: 'Levi Poetter ist Bezirksmeister im Bezirk Main-Vogelsberg',
+        text: 'Der wiederkehrende Fokus auf Nachwuchstitel unterstreicht, wie eng Ausbildung, Talententwicklung und Oeffentlichkeitsarbeit verbunden sind.'
+      },
+      {
+        id: 'entry-2022-08-20',
+        date: '20.08.2022',
+        title: '20 Jahre Koenigsjaeger Hungen',
+        text: 'Das Jubilaeum bildet den historischen Anker des Jahres. Im Archiv markiert es den Uebergang von Rueckblick zu zukunftsorientierter Vereinspositionierung.'
+      }
+    ]
+  },
+  '2021': {
+    year: '2021',
+    href: './mitteilungen-aus-dem-jahr-2021.html',
+    title: 'Mitteilungen aus dem Jahr 2021',
+    blurb: 'Neustart, Mitgliederversammlung und Rueckkehr zum Brettsport nach der Pause.',
+    intro: '2021 ist im Archiv vom Wiederanfahren des Vereinsbetriebs gepraegt. Nach der langen Unterbrechung werden Trainingsabende, Saisonstart und organisatorische Entscheidungen eng gefuehrt.',
+    focus: 'Neustart des Vereinslebens nach der Pause',
+    period: '17.08.2021 bis 28.11.2021',
+    note: 'Die Themen zeigen, wie stark die alte Seite organisatorische und sportliche Rueckkehr miteinander verzahnt.',
+    entries: [
+      {
+        id: 'entry-2021-11-28',
+        date: '28.11.2021',
+        title: 'Lockdown im Schachbezirk Frankfurt',
+        text: 'Der Eintrag dokumentiert, wie aeussere Rahmenbedingungen direkt in das Vereinsarchiv einflossen. Die Legacy-Seite reagiert damit schnell auf Veraenderungen im Spielbetrieb.'
+      },
+      {
+        id: 'entry-2021-11-12',
+        date: '12.11.2021',
+        title: 'Die Mitgliederversammlung hat gesprochen!',
+        text: 'Organisation ist im Archiv kein Nebenthema, sondern Teil der Vereinsgeschichte. Beschluesse und Weichenstellungen werden sichtbar mitgefuehrt.'
+      },
+      {
+        id: 'entry-2021-10-31',
+        date: '31.10.2021',
+        title: 'Saisonstart nach fast 20 Monaten Spielpause',
+        text: 'Die Rueckkehr an die Bretter bildet den emotionalen Kern des Jahres. Der Beitrag steht fuer die Wiederaufnahme von Wettkampf und Regelbetrieb.'
+      },
+      {
+        id: 'entry-2021-09-10',
+        date: '10.09.2021',
+        title: '14 Schachfreunde beim 2. Trainingsabend',
+        text: 'Schon die Trainingsabend-Meldungen machen deutlich, wie wichtig physische Praesenz nach der langen Pause fuer den Verein war.'
+      },
+      {
+        id: 'entry-2021-09-03',
+        date: '03.09.2021',
+        title: 'Neustart bei den Koenigsjaegern!',
+        text: 'Der Neustartbeitrag rahmt das Jahr programmatisch. Das Archiv verankert damit nicht nur Termine, sondern einen deutlichen Re-Start des Vereinslebens.'
+      },
+      {
+        id: 'entry-2021-08-17',
+        date: '17.08.2021',
+        title: '19 Jahre Schachklub Koenigsjaeger Hungen e.V.',
+        text: 'Zwischen Rueckkehr und Jubilaeum wird die lange Vereinstradition sichtbar. Das Archiv nutzt solche Daten als Orientierungspunkte fuer seine Chronologie.'
+      }
+    ]
+  },
+  '2020': {
+    year: '2020',
+    href: './mitteilungen-aus-dem-jahr-2020.html',
+    title: 'Mitteilungen aus dem Jahr 2020',
+    blurb: 'Pandemie, Online-Blitz und stillstehender Ligabetrieb dominieren das Jahr.',
+    intro: 'Die Jahresseite 2020 dokumentiert einen abrupten Bruch im Vereinsalltag. Online-Blitzformate und Hinweise zum ruhenden Betrieb ersetzen streckenweise die gewohnte Vereinschronologie.',
+    focus: 'Pandemie, Online-Formate und unterbrochener Ligabetrieb',
+    period: '14.03.2020 bis 29.05.2020',
+    note: 'Die kuratierte Auswahl bildet vor allem den Wechsel vom Brett zum Online-Format ab.',
+    entries: [
+      {
+        id: 'entry-2020-05-29',
+        date: '29.05.2020',
+        title: '5. Online Blitz-Turnier',
+        text: 'Der Verein reagierte schnell auf den wegfallenden Praesenzbetrieb und etablierte wiederkehrende Online-Formate. Das Archiv zeigt diese Serie sehr deutlich.'
+      },
+      {
+        id: 'entry-2020-05-15',
+        date: '15.05.2020',
+        title: '4. Online Blitz-Turnier',
+        text: 'Die Fortsetzung der Serie steht fuer die Suche nach Rhythmus und Gemeinschaft trotz Distanz. Damit bleibt das Archiv auch in der Krise aktiv.'
+      },
+      {
+        id: 'entry-2020-05-08',
+        date: '08.05.2020',
+        title: '3. Online Blitz-Turnier',
+        text: 'Die wiederkehrenden Online-Turniere machen sichtbar, wie schnell der Verein digitale Ersatzformate in seine Kommunikationsstruktur integriert hat.'
+      },
+      {
+        id: 'entry-2020-05-01',
+        date: '01.05.2020',
+        title: '2. Online Blitz-Turnier',
+        text: 'Die Legacy-Seite hielt jede Runde einzeln fest. Dadurch bleibt nachvollziehbar, wie sich der Krisenmodus in einen neuen Regelbetrieb uebersetzte.'
+      },
+      {
+        id: 'entry-2020-04-24',
+        date: '24.04.2020',
+        title: '1. Online Blitz-Turnier',
+        text: 'Mit dem ersten Online-Turnier beginnt sichtbar ein neues Kapitel in der Jahresseite. Der Verein macht damit aus Improvisation ein Format.'
+      },
+      {
+        id: 'entry-2020-04-24b',
+        date: '24.04.2020',
+        title: 'Spiel- und Trainingsbetrieb ruht weiterhin!',
+        text: 'Parallel zu den Online-Angeboten dokumentiert das Archiv klar die Einschraenkungen im analogen Vereinsleben und schafft so eine verlaessliche Zeitmarke.'
+      },
+      {
+        id: 'entry-2020-04-22',
+        date: '22.04.2020',
+        title: 'Bezirksklasse Frankfurt: Letzten Spieltage ohne Koenigsjaeger',
+        text: 'Der Eintrag beschreibt die unmittelbaren Folgen fuer den Mannschaftsbetrieb. Sportliche Planung und externe Vorgaben greifen hier direkt ineinander.'
+      },
+      {
+        id: 'entry-2020-03-14',
+        date: '14.03.2020',
+        title: 'Bezirksversammlung: Alles wird stillstehen!',
+        text: 'Die Meldung markiert den Einschnitt, an dem der gewohnte Jahresrhythmus abbricht. Von hier aus kippt das Archiv sichtbar in den Ausnahmezustand.'
+      }
+    ]
+  }
+};
+
+archiveYearOrder = ['2026', '2025', '2024', '2023', '2022', '2021', '2020'];
+
+archiveYears = archiveYearOrder.map(function (year) {
+  const page = archiveYearPages[year];
+  return {
+    year: year,
+    title: page.title,
+    href: page.href,
+    description: page.blurb,
+    selection_count: page.entries.length + ' Themen',
+    highlights: page.entries.slice(0, 2).map(function (entry) {
+      return entry.title;
+    })
+  };
+});
+
+pressArchive = {
+  href: './presseberichte.html',
+  title: 'Presseberichte',
+  intro: 'Auf der alten Website bildeten Presseberichte einen eigenen Navigationsstrang neben dem Mitteilungsarchiv. Die neue Struktur uebernimmt diese Trennung und startet mit einer kuratierten Auswahl fuer 2026.',
+  note: 'Aeltere Presseseiten sind im Legacy-Bestand nach Jahren organisiert und koennen spaeter stufenweise uebernommen werden.',
+  entries: [
+    {
+      id: 'press-2026-01-09',
+      date: '09.01.2026',
+      source: 'Hungener Anzeiger',
+      title: 'Hungener Schachjugend wird durch den PNMH unterstuetzt',
+      text: 'Der Beitrag macht deutlich, dass die Jugendarbeit nicht nur intern, sondern auch in der lokalen Presse als Foerderprojekt sichtbar wird.'
+    },
+    {
+      id: 'press-2026-01-26',
+      date: '26.01.2026',
+      source: 'Hungener Anzeiger',
+      title: 'Was fuer ein Jahr 2025! Wir sagen Danke!',
+      text: 'Presse und Vereinskommunikation greifen ineinander. Der Bericht rahmt den Rueckblick auf 2025 als gemeinschaftliche Erfolgsgeschichte mit vielen Unterstuetzern.'
+    },
+    {
+      id: 'press-2026-02-06',
+      date: '06.02.2026',
+      source: 'Hungener Anzeiger',
+      title: 'Rock and Roll auf dem Schachbrett',
+      text: 'Die Ueberschrift zeigt, wie die Presse die jugendliche Dynamik des Vereins aufgreift. Inhaltlich steht die Verbindung aus Spielstaerke, Spielfreude und Vereinsprofil im Vordergrund.'
+    },
+    {
+      id: 'press-2026-02-20',
+      date: '20.02.2026',
+      source: 'Hungener Anzeiger',
+      title: 'Schach-Talente in Bad Nauheim erfolgreich',
+      text: 'Dieser Bericht spiegelt die starke Nachwuchserzaehlung der Mitteilungsseiten. Turniererfolge werden hier aus externer Perspektive bestaetigt.'
+    }
+  ],
+  years: [
+    { label: '2026', state: 'migriert', note: 'aktive Unterseite mit kuratierter Auswahl' },
+    { label: '2025', state: 'legacy', note: 'in der HTTrack-Spiegelung vorhanden' },
+    { label: '2024', state: 'legacy', note: 'in der HTTrack-Spiegelung vorhanden' },
+    { label: '2023', state: 'legacy', note: 'in der HTTrack-Spiegelung vorhanden' },
+    { label: '2022', state: 'legacy', note: 'in der HTTrack-Spiegelung vorhanden' },
+    { label: '2020', state: 'legacy', note: 'in der HTTrack-Spiegelung vorhanden' },
+    { label: '2002 bis 2019', state: 'legacy', note: 'aeltere Pressejahrgaenge im Altbestand' }
+  ]
+};
+
+pressFeatures = pressArchive.entries.map(function (entry) {
+  return {
+    date: entry.date,
+    source: entry.source,
+    title: entry.title,
+    href: pressArchive.href + '#' + entry.id
+  };
+});
+
+archiveLegacyTopics = [
+  {
+    title: 'Alle Spieler',
+    legacy_path: 'alle-mannschaftswettkaempfe/alle-spieler.html',
+    text: 'Historische Spieler- und Mannschaftsdaten als eigener Archivzweig.'
+  },
+  {
+    title: 'Vereinsturniere 2025',
+    legacy_path: 'vereinsturniere-2025.html',
+    text: 'Separater Bereich fuer interne Turniere, Tabellen und Auswertungen.'
+  },
+  {
+    title: 'Die Vereinsmeister',
+    legacy_path: 'archiv/die-vereinsmeister.html',
+    text: 'Langfristige Titelhistorie des Vereins mit Ehrenamt und Meisterschaften.'
+  },
+  {
+    title: 'Vereins-Chronik',
+    legacy_path: 'archiv/vereins-chronik.html',
+    text: 'Historische Rueckschau auf Gruendung, Entwicklung und Meilensteine.'
+  },
+  {
+    title: 'Die Gruendungsmitglieder',
+    legacy_path: 'archiv/die-gruendungsmitglieder.html',
+    text: 'Eigenstaendige Erinnerungsseite fuer den Start des Vereins.'
+  },
+  {
+    title: 'Ueberregionale Erfolge',
+    legacy_path: 'archiv/ueberregionale-erfolge.html',
+    text: 'Archivpfad fuer Turniererfolge ueber den lokalen Rahmen hinaus.'
+  },
+  {
+    title: 'Satzung',
+    legacy_path: 'archiv/satzung.html',
+    text: 'Formale Dokumente waren direkt in die alte Archivnavigation integriert.'
+  },
+  {
+    title: 'Olympiaden, WM, EM',
+    legacy_path: 'archiv/olympiaden-wm-em.html',
+    text: 'Thematische Sonderseite mit schachhistorischer Einordnung ausserhalb des Vereins.'
+  }
+];
+
+externalLinks = [
+  { label: 'Bezirk Frankfurt', url: 'https://schachbezirk-frankfurt.de/' },
+  { label: 'Hessischer Schachverband', url: 'http://www.hessischer-schachverband.de/' },
+  { label: 'Deutscher Schachbund', url: 'http://www.schachbund.de/' },
+  { label: 'Chessbase', url: 'http://de.chessbase.com/' },
+  { label: 'Hessische Schachjugend', url: 'http://www.hessische-schachjugend.de/' },
+  { label: 'Chess Tigers', url: 'http://www.chess-tigers.de/' },
+  { label: 'Schach-Ticker', url: 'http://www.chess-international.de/' },
+  { label: 'DWZ-Datenbank', url: 'http://www.schachbund.de/verein.html' },
+  { label: 'Liga-Orakel', url: 'http://www.schachklub-bad-homburg.de/LigaOrakel/LigaOrakel.php?staffel=HSV_HL' },
+  { label: 'Schach fuer Kinder Ratgeber', url: 'https://www.c-and-a.com/de/de/shop/schach-fuer-kinder' }
+];
+
+boardMembers = [
+  { role: '1. Vorsitzender', name: 'Mirko Humme' },
+  { role: '2. Vorsitzender', name: 'Stephan Hagel' },
+  { role: 'Kassenwart', name: 'Nikolai Klassen' },
+  { role: 'Jugendleiter Kinderschach', name: 'Mathias Eckhoff' },
+  { role: 'Jugendleiter Jugendschach', name: 'Pascal Hoppe' },
+  { role: 'Webmaster', name: 'Mirko Humme' },
+  { role: 'Turnierleiter', name: 'Adrien Koenig' }
+];
+
+pageHeroContent = {
+  aktuelles: {
+    kicker: 'Aktuelles',
+    title: 'Aktuelles, Mitteilungen und Vereinsprofil in eigener Unterseite',
+    intro: 'Die Startseite bleibt die kompakte Uebersicht. Diese Unterseite uebernimmt die Funktion der alten Aktuelles-Seite und verbindet Vereinsprofil, aktuelle Themen und den direkten Weg ins Archiv.',
+    meta_title: 'Was von der alten Seite uebernommen wurde',
+    meta_items: [
+      { label: 'Fokus', value: 'Vereinsprofil und aktuelle Themen' },
+      { label: 'Weiterfuehrung', value: 'Mitteilungen und Presse' },
+      { label: 'Struktur', value: 'Seite statt reiner Startsektion' }
+    ]
+  },
+  training: {
+    kicker: 'Trainingszeiten',
+    title: 'Regelbetrieb, Kurse und Ansprechpartner wie auf der alten Trainingsseite',
+    intro: 'Die Trainingsseite der Legacy-Website war ein zentraler Orientierungspunkt fuer Eltern, Kinder und neue Mitglieder. Diese Unterseite macht denselben Bereich in der neuen Gestaltung eigenstaendig nutzbar.',
+    meta_title: 'Trainingsprofil',
+    meta_items: [
+      { label: 'Ort', value: 'Kulturzentrum Hungen' },
+      { label: 'Rhythmus', value: 'freitags ab 17.30 Uhr' },
+      { label: 'Aufbau', value: 'Kurse, Analyse und freies Spiel' }
+    ]
+  },
+  season: {
+    kicker: 'Saison 2025/2026',
+    title: 'Ligabetrieb als eigene Saisonseite im neuen Design',
+    intro: 'Die alte Website fuehrte Saison, Tabellen und Paarungen auf einer separaten Seite. Diese Unterseite uebernimmt dieselbe Funktion und haelt die laufende Spielzeit klar von den anderen Vereinsbereichen getrennt.',
+    meta_title: 'Saisonbild',
+    meta_items: [
+      { label: 'Mannschaften', value: 'Bezirksliga und Kreisklasse B' },
+      { label: 'Darstellung', value: 'Ligen, Ergebnisse und Orakel' },
+      { label: 'Quelle', value: 'Struktur aus der Legacy-Saisonseite' }
+    ]
+  },
+  marathon: {
+    kicker: 'Blitz-Marathon',
+    title: 'Das Turnierhighlight als eigene Veranstaltungsseite',
+    intro: 'Im Altbestand war der Blitz-Marathon ein eigener Navigationszweig mit Ausschreibung, Teilnehmerliste und Anmeldung. Die neue Unterseite fuehrt diese Informationen in einer klaren Eventlogik zusammen.',
+    meta_title: 'Eventdaten',
+    meta_items: [
+      { label: 'Laufzeit', value: '26.06.2026 bis 27.06.2026' },
+      { label: 'Format', value: 'offenes 24-Stunden-Blitzturnier' },
+      { label: 'Naechster Schritt', value: 'Anmeldung und Ausschreibung' }
+    ]
+  },
+  gallery: {
+    kicker: 'Bilder-Galerie',
+    title: 'Die alte Galerie-Struktur als neue Bilderwelt mit Unterseiten',
+    intro: 'Die bisherige Website hatte eine ausgedehnte Galeriestruktur mit einzelnen Ereignisseiten. Die neue Galerie bleibt kompakt auf der Startseite, bekommt hier aber zusaetzlich eigene Album-Unterseiten.',
+    meta_title: 'Galeriestruktur',
+    meta_items: [
+      { label: 'Hub', value: 'eine Landingpage fuer Bilder' },
+      { label: 'Alben', value: 'aktuelle Vereinsereignisse als Unterseiten' },
+      { label: 'Design', value: 'gleiches visuelles System wie die Startseite' }
+    ]
+  },
+  links: {
+    kicker: 'Linkliste',
+    title: 'Schachlinks und Verbandsressourcen als eigene Serviceseite',
+    intro: 'Die alte Linkliste war ein eigener Menupunkt. Diese Unterseite behaelt die Funktion bei und trennt externe Ressourcen klar vom redaktionellen Teil des Vereinsauftritts.',
+    meta_title: 'Servicecharakter',
+    meta_items: [
+      { label: 'Inhalt', value: 'Verbaende, Datenbanken und Medien' },
+      { label: 'Nutzung', value: 'schneller Zugriff ohne Umwege' },
+      { label: 'Herkunft', value: 'uebernommene Legacy-Linkliste' }
+    ]
+  },
+  impressum: {
+    kicker: 'Impressum',
+    title: 'Impressum und Haftungsausschluss im neuen Seitenraster',
+    intro: 'Die alte Website fuehrte Impressum und Haftungsausschluss auf einer eigenen Seite. Diese Unterseite uebernimmt dieselbe Struktur und ordnet die Kernangaben in klar lesbare Karten und Tabellen ein.',
+    meta_title: 'Rechtsrahmen',
+    meta_items: [
+      { label: 'Verein', value: 'Schachklub Koenigsjaeger Hungen e.V.' },
+      { label: 'Register', value: 'VR 102284' },
+      { label: 'Schwerpunkt', value: 'Kontakt, Vorstand und Haftung' }
+    ]
+  },
+  privacy: {
+    kicker: 'Datenschutz',
+    title: 'Datenschutz als eigene Strukturseite statt versteckter Langtext',
+    intro: 'Die Legacy-Seite trennte Datenschutz in zwei eigene Unterpunkte. Die neue Fassung buendelt die wichtigsten Themen in lesbaren Abschnitten und markiert den Bereich klar als eigene Unterseite.',
+    meta_title: 'Datenschutzprofil',
+    meta_items: [
+      { label: 'Verantwortlicher', value: 'Vereinsvorstand' },
+      { label: 'Datenwege', value: 'Kontakt, Galerie und externe Links' },
+      { label: 'Hinweis', value: 'strukturierte Uebernahme aus dem Altbestand' }
+    ]
+  },
+  registration: {
+    kicker: 'Anmeldung',
+    title: 'Anmeldung zum 5. Blitz-Marathon als eigene Unterseite',
+    intro: 'Die alte Website hatte fuer die Anmeldung eine eigene Seite mit Turnierdetails und Kontaktformular. Die neue Fassung bildet diese Struktur als Informations- und Kontaktseite nach.',
+    meta_title: 'Anmeldeprofil',
+    meta_items: [
+      { label: 'Teilnehmerlimit', value: 'maximal 30 Personen' },
+      { label: 'Voranmeldung', value: 'bis 25.06.2026 erbeten' },
+      { label: 'Kontakt', value: 'blitz-marathon@koenigsjaeger.email' }
+    ]
+  }
+};
+
+marathonFacts = [
+  { label: 'Veranstalter', value: 'Schachklub Koenigsjaeger Hungen e.V.' },
+  { label: 'Wann', value: '26.06.2026 (18.00 Uhr) bis 27.06.2026 (18.00 Uhr)' },
+  { label: 'Wo', value: 'Kulturzentrum Hungen (Dachgeschoss), Am Zwenger 8, 35410 Hungen' },
+  { label: 'Modus', value: 'Blitzschach, jeder gegen jeden im Marathon-Modus' },
+  { label: 'Teilnehmer', value: 'Offenes Turnier, maximal 30 Teilnehmer' },
+  { label: 'Startgeld', value: '5 Euro' },
+  { label: 'Preise', value: 'volle Ausschuettung des Startgeldes sowie Pokale' },
+  { label: 'Verpflegung', value: 'Kaffee kostenlos, weitere Versorgung individuell' }
+];
+
+registrationChecklist = [
+  'Voranmeldung bis 25.06.2026 einplanen',
+  'Betreff klar als Blitz-Marathon-Anmeldung formulieren',
+  'Name, Kontakt und eventuelle Rueckfragen in einer Nachricht sammeln',
+  'Ausschreibung und Teilnehmerliste vorab pruefen'
+];
+
+legalNoticeSections = [
+  {
+    title: 'Streitschlichtung',
+    text: 'Die Legacy-Seite verwies darauf, dass keine Verpflichtung zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle besteht.'
+  },
+  {
+    title: 'Haftung fuer Inhalte',
+    text: 'Eigene Inhalte werden verantwortet, fuer fremde Inhalte besteht keine dauerhafte Ueberwachungspflicht ohne konkreten Anlass.'
+  },
+  {
+    title: 'Haftung fuer Links',
+    text: 'Externe Verlinkungen wurden auf der alten Seite als fremde Inhalte markiert. Die Verantwortung liegt beim jeweiligen Anbieter.'
+  },
+  {
+    title: 'Urheberrecht',
+    text: 'Die Vereinsseite behandelte Bilder, Texte und sonstige Inhalte als urheberrechtlich geschuetzte Werke mit eingeschraenkter Weiterverwendung.'
+  }
+];
+
+impressumData = {
+  responsible_name: 'Mirko Humme',
+  responsible_role: '1. Vorsitzender',
+  address: 'Behringstrasse 12, 35410 Hungen',
+  phone: '01573-2112012',
+  email: 'vorsitzender@koenigsjaeger.email',
+  register_court: 'Amtsgericht Giessen',
+  register_number: 'VR 102284',
+  iban: 'DE86513900000081999902',
+  bic: 'VBMHDE5F',
+  membership_fee: '25 Euro pro Jahr',
+  extended_board: [
+    { role: 'Schriftfuehrer', name: 'Stephan Hagel' },
+    { role: 'Referent fuer Oeffentlichkeitsarbeit', name: 'Kian Elias Diepolder' },
+    { role: 'Referent fuer Oeffentlichkeitsarbeit', name: 'Julius Hossbach' },
+    { role: 'Jugendleiter Kinderschach', name: 'Pascal Hoppe' },
+    { role: 'Jugendleiter Jugendschach', name: 'Mathias Eckhoff' },
+    { role: 'Turnierleiter', name: 'Adrien Koenig' },
+    { role: 'Webmaster', name: 'Mirko Humme' }
+  ],
+  auditors: [
+    { role: 'Kassenpruefer', name: 'Christian Libossek' },
+    { role: 'Kassenpruefer', name: 'Erik Alkhimovych' },
+    { role: 'Ersatz-Kassenpruefer', name: 'Michael Ruhm' },
+    { role: 'Datenschutz-Beauftragter', name: 'Stephan Hagel' }
+  ]
+};
+
+privacySections = [
+  {
+    title: 'Verantwortlicher',
+    text: 'Der Verein stellt klar, dass personenbezogene Daten nur verarbeitet werden, wenn dies fuer konkrete Services, Kontaktaufnahme oder organisatorische Zwecke erforderlich ist.'
+  },
+  {
+    title: 'Kontaktaufnahme',
+    text: 'Bei Anfragen per E-Mail oder ueber Formulare koennen Name, E-Mail-Adresse und weitere freiwillige Angaben zur Bearbeitung des Anliegens verarbeitet werden.'
+  },
+  {
+    title: 'Galerie und Oeffentlichkeitsarbeit',
+    text: 'Die alte Seite betonte bereits den verantwortlichen Umgang mit Bildmaterial. Die neue Struktur fuehrt diesen Hinweis fuer Galerie- und Pressebereiche sichtbar fort.'
+  },
+  {
+    title: 'Externe Links',
+    text: 'Verweise auf Verbandsseiten, Teilnehmerlisten oder externe Plattformen fuehren zu Angeboten Dritter. Fuer deren Datenschutz gilt jeweils die dortige Erklaerung.'
+  },
+  {
+    title: 'Naechster Schritt',
+    text: 'Der vollstaendige Rechtstext kann auf Basis des Altbestands spaeter noch wortgetreu migriert und rechtlich geprueft werden. Diese Unterseite bildet zunaechst die Struktur nach.'
+  }
+];
+%>

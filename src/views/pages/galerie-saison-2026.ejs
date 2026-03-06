@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Galerie Saison 2026', description: 'Album-Unterseite zur Saison 2026 mit Fokus auf Liga, Training und Analyse.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const albumPage = galleryAlbumPages['saison-2026']; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Bilder-Galerie', href: './bilder-galerie.html' },
+        { label: albumPage.title }
+      ],
+      kicker: 'Bilder-Galerie',
+      pageHeading: albumPage.title,
+      pageIntro: albumPage.intro,
+      pageActions: [
+        { label: 'Zur Galerie', href: './bilder-galerie.html', className: 'btn btn-primary' },
+        { label: 'Zur Saisonseite', href: './saison-2025-2026.html', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: 'Albumprofil',
+      pageMetaItems: [
+        { label: 'Fokus', value: albumPage.highlight },
+        { label: 'Bilder', value: albumPage.images.length + ' Motive' },
+        { label: 'Verzahnung', value: 'Galerie und Saisonseite' }
+      ],
+      pageMetaNote: 'Die Galerie-Alben greifen die Themen der alten Unterseiten auf, bleiben aber visuell im neuen System.'
+    }); %>
+
+    <%- include('../partials/page/gallery-album', { albumPage: albumPage }); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Datenschutz', description: 'Eigenstaendige Datenschutzseite im neuen Design mit den zentralen Themen aus dem Altbestand.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const heroContent = pageHeroContent.privacy; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Datenschutz' }
+      ],
+      kicker: heroContent.kicker,
+      pageHeading: heroContent.title,
+      pageIntro: heroContent.intro,
+      pageActions: [
+        { label: 'Impressum', href: './impressum-haftungsausschluss.html', className: 'btn btn-primary' },
+        { label: 'Zum Kontakt', href: './index.html#kontakt', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: heroContent.meta_title,
+      pageMetaItems: heroContent.meta_items,
+      pageMetaNote: 'Die alte Website fuehrte Datenschutz in eigenen Menuepunkten. Diese Seite buendelt die Struktur in einer lesbaren Form.'
+    }); %>
+
+    <%- include('../partials/page/legal-privacy'); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

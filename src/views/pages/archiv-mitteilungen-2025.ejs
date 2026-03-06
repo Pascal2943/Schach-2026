@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Mitteilungen 2025', description: 'Kuratierte Strukturseite fuer die Mitteilungen aus dem Jahr 2025.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const archivePage = archiveYearPages['2025']; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/archive-year-detail', { archivePage: archivePage }); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

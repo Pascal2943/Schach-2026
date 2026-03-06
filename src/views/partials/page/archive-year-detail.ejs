@@ -1,0 +1,89 @@
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <nav class="breadcrumbs" aria-label="Brotkrumen">
+        <a href="./index.html#archiv">Startseite</a>
+        <span>/</span>
+        <a href="./archiv.html">Archiv</a>
+        <span>/</span>
+        <span><%= archivePage.year %></span>
+      </nav>
+      <p class="page-kicker">Jahresarchiv</p>
+      <h1 class="page-title"><%= archivePage.title %></h1>
+      <p class="page-intro"><%= archivePage.intro %></p>
+      <div class="archive-actions">
+        <a class="btn btn-primary" href="./archiv.html">Zur Archiv-Uebersicht</a>
+        <a class="btn btn-light" href="<%= pressArchive.href %>">Zur Presseseite</a>
+      </div>
+    </div>
+
+    <aside class="panel page-summary-panel" data-reveal data-delay="1">
+      <h2>Einordnung</h2>
+      <ul class="page-meta-list">
+        <li>
+          <span>Zeitraum</span>
+          <strong><%= archivePage.period %></strong>
+        </li>
+        <li>
+          <span>Fokus</span>
+          <strong><%= archivePage.focus %></strong>
+        </li>
+        <li>
+          <span>Auswahl</span>
+          <strong><%= archivePage.entries.length %> Themen</strong>
+        </li>
+      </ul>
+      <p class="archive-note"><%= archivePage.note %></p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Kuratierte Auswahl</p>
+        <h2 class="section-title">Praegende Themen aus dem Jahresarchiv <%= archivePage.year %></h2>
+      </div>
+      <p class="section-intro">Die alte Seite fuehrte diese Themen in chronologischer Folge. Hier werden sie als strukturierte Karten dargestellt, damit das Archiv lesbar und ausbaubar bleibt.</p>
+    </header>
+
+    <div class="archive-entry-list">
+      <% archivePage.entries.forEach(function (entry, index) { %>
+        <article class="panel archive-entry-card" id="<%= entry.id %>" data-reveal data-delay="<%= index % 3 %>">
+          <div class="archive-entry-meta">
+            <span><%= entry.date %></span>
+            <span><%= archivePage.year %></span>
+          </div>
+          <h3><%= entry.title %></h3>
+          <p><%= entry.text %></p>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Andere Mitteilungsjahre</h3>
+        <div class="year-switcher">
+          <% archiveYearOrder.forEach(function (year) { const yearPage = archiveYearPages[year]; %>
+            <a class="year-switcher-link <%= year === archivePage.year ? 'is-current' : '' %>" href="<%= yearPage.href %>"><%= year %></a>
+          <% }); %>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Was aus der Legacy-Seite uebernommen wurde</h3>
+        <ul class="archive-bullet-list">
+          <li>chronologische Jahresgliederung</li>
+          <li>starker Fokus auf Jugend, Mannschaften und Vereinskultur</li>
+          <li>Trennung zwischen internen Mitteilungen und externer Presse</li>
+        </ul>
+        <p class="archive-note"><%= archivePage.note %></p>
+      </article>
+    </div>
+  </div>
+</section>

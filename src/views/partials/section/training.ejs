@@ -1,0 +1,67 @@
+<%
+  const showSectionActions = typeof includeSectionActions === 'undefined' ? true : includeSectionActions;
+%>
+<section class="section section-training" id="training">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Trainingszeiten</p>
+        <h2 class="section-title">Freitags im Kulturzentrum Hungen</h2>
+      </div>
+      <p class="section-intro">Aus der archivierten Seite uebernommen: zentrale Trainingszeiten, Kursstruktur und Ansprechpartner fuer Kinder- und Jugendschach.</p>
+    </header>
+
+    <div class="training-layout">
+      <article class="panel" data-reveal>
+        <h3>Regelbetrieb</h3>
+        <p>Das Training findet immer freitags ab 17.30 Uhr statt. Nur an Feiertagen pausiert der Verein.</p>
+
+        <ul class="course-list">
+          <% trainingCourses.forEach(function (course) { %>
+            <li><%= course %></li>
+          <% }); %>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Zeit / Liga</th>
+                <th>Termin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% weeklySchedule.forEach(function (item) { %>
+                <tr>
+                  <td><%= item.date || '-' %></td>
+                  <td><%= item.time %></td>
+                  <td><%= item.item %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="panel trainer-panel" data-reveal data-delay="1">
+        <h3>Trainer und Jugendleitung</h3>
+        <ul class="trainer-list">
+          <% trainers.forEach(function (trainer) { %>
+            <li>
+              <p><%= trainer.role %></p>
+              <strong><%= trainer.name %></strong>
+              <a href="mailto:<%= trainer.email %>"><%= trainer.email %></a>
+            </li>
+          <% }); %>
+        </ul>
+      </aside>
+    </div>
+
+    <% if (showSectionActions) { %>
+      <div class="section-actions" data-reveal>
+        <a class="btn btn-primary" href="./trainingszeiten.html">Trainingsseite oeffnen</a>
+      </div>
+    <% } %>
+  </div>
+</section>

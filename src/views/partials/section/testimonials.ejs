@@ -1,0 +1,45 @@
+﻿<%
+  testimonials = [
+    {
+      name: 'Praxis am Park',
+      text: 'Der Sichtschutz im Wartebereich wirkt hochwertig und lässt trotzdem viel Licht hinein. Die Montage war in einem Vormittag erledigt.',
+      rating: '&#9733;&#9733;&#9733;&#9733;&#9733;'
+    },
+    {
+      name: 'Bürologistik GmbH',
+      text: 'Unsere Flottenfahrzeuge tragen jetzt ein klares, einheitliches Branding. Die Folierung hält perfekt und sieht nach Monaten noch wie neu aus.',
+      rating: '&#9733;&#9733;&#9733;&#9733;&#9733;'
+    },
+    {
+      name: 'Privatkunde, Darmstadt',
+      text: 'Die Lackschutzfolie schützt den Wagen sichtbar vor Steinschlag. Sauber verarbeitet und nahezu unsichtbar.',
+      rating: '&#9733;&#9733;&#9733;&#9733;&#9734;'
+    }
+  ]
+%>
+
+<section class="rezensionen my-7" id="kundenstimmen">
+  <div class="container">
+    <div class="row text-center">
+      <h2 class="justify-content-center">Kundenstimmen</h2>
+
+      <div class="testimonials-grid mt-5 text-left">
+        <% testimonials.forEach(function(testimonial) { %>
+          <div class="card">
+            <div class="card-text mb-2">
+              <%= testimonial.text %>
+            </div>
+            <div class="card-footer">
+              <div class="card-author">
+                <%= testimonial.name %>
+              </div>
+              <div class="card-rating">
+                <%- testimonial.rating %>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>

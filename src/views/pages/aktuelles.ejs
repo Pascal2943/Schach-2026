@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Aktuelles', description: 'Eigenstaendige Aktuelles-Seite im neuen Design mit Vereinsprofil, aktuellen Themen und direkten Wegen in Archiv und Presse.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const heroContent = pageHeroContent.aktuelles; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: 'Aktuelles' }
+      ],
+      kicker: heroContent.kicker,
+      pageHeading: heroContent.title,
+      pageIntro: heroContent.intro,
+      pageActions: [
+        { label: 'Mitteilungen 2026', href: archiveYearPages['2026'].href, className: 'btn btn-primary' },
+        { label: 'Presseberichte', href: pressArchive.href, className: 'btn btn-light' }
+      ],
+      pageMetaTitle: heroContent.meta_title,
+      pageMetaItems: heroContent.meta_items,
+      pageMetaNote: 'Die Startseite bleibt der kompakte Einstieg; diese Unterseite vertieft den redaktionellen Teil der alten Website.'
+    }); %>
+
+    <%- include('../partials/section/overview', { includeSectionActions: false }); %>
+    <%- include('../partials/section/archive'); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

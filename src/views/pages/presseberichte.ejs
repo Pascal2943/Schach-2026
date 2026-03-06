@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: 'Presseberichte', description: 'Presseberichte als eigenstaendige Unterseite nach der Struktur der alten Vereinswebsite.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/archive-press-detail'); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

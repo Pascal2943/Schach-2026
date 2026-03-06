@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html class="no-js" lang="de">
+<%- include('../partials/base/head', { title: '5. 24 Stunden Blitz-Marathon', description: 'Eigenstaendige Veranstaltungsseite fuer den 5. 24 Stunden Koenigsjaeger Blitz-Marathon.' }); %>
+<body>
+  <%- include('../partials/base/header', { isSubpage: true }); %>
+  <% const heroContent = pageHeroContent.marathon; %>
+
+  <main class="site-main site-main-subpage">
+    <%- include('../partials/page/subpage-hero', {
+      breadcrumbs: [
+        { label: 'Startseite', href: './index.html' },
+        { label: '5. 24 Stunden Blitz-Marathon' }
+      ],
+      kicker: heroContent.kicker,
+      pageHeading: heroContent.title,
+      pageIntro: heroContent.intro,
+      pageActions: [
+        { label: 'Zur Anmeldung', href: marathon.registration, className: 'btn btn-primary' },
+        { label: 'Zur Startseite', href: './index.html#marathon', className: 'btn btn-light' }
+      ],
+      pageMetaTitle: heroContent.meta_title,
+      pageMetaItems: heroContent.meta_items,
+      pageMetaNote: 'Der alte Webauftritt fuehrte dieses Turnier als eigenen Navigationszweig mit mehreren Unterpunkten.'
+    }); %>
+
+    <%- include('../partials/section/marathon', { includeMarathonPageLink: false }); %>
+    <%- include('../partials/page/marathon-detail'); %>
+  </main>
+
+  <%- include('../partials/base/footer', { isSubpage: true }); %>
+</body>
+</html>

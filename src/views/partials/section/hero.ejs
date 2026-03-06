@@ -1,0 +1,43 @@
+<section class="hero section" id="start">
+  <div class="container hero-grid">
+    <article class="hero-copy" data-reveal>
+      <p class="eyebrow"><%= hero.eyebrow %></p>
+      <h1 class="hero-title"><%= hero.title %></h1>
+      <p class="hero-text"><%= hero.text %></p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#training">Training ansehen</a>
+        <a class="btn btn-ghost" href="#galerie">Zur Galerie</a>
+      </div>
+
+      <ul class="hero-stats">
+        <% heroStats.forEach(function (entry, index) { %>
+          <li data-reveal data-delay="<%= index % 4 %>">
+            <strong><%= entry.value %></strong>
+            <span><%= entry.label %></span>
+          </li>
+        <% }); %>
+      </ul>
+    </article>
+
+    <aside class="hero-side" data-reveal data-delay="1">
+      <div class="hero-image-wrap">
+        <img src="<%= hero.image %>" alt="Schachklub Koenigsjaeger Hungen bei einem Vereinsabend" loading="eager">
+      </div>
+      <div class="hero-events">
+        <h2>Naechste Termine</h2>
+        <ul>
+          <% weeklySchedule.slice(0, 5).forEach(function (item) { %>
+            <li>
+              <time><%= item.date || '-' %></time>
+              <div>
+                <strong><%= item.time %></strong>
+                <span><%= item.item %></span>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

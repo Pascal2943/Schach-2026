@@ -1,0 +1,287 @@
+:root {
+  scroll-behavior: smooth;
+}
+
+*:focus-visible {
+  outline: 4px solid $red;
+}
+
+.page-shell {
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  background-color: $white;
+  z-index: 10;
+  transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+
+  .menu-open & {
+    transform: translateX(-$menu_width);
+    filter: blur(2px);
+
+    @include media-breakpoint-down('lg') {
+      $menu_width: 50vw;
+      transform: translateX(-$menu_width);
+    }
+    @include media-breakpoint-down('md') {
+      $menu_width: 70vw;
+      transform: translateX(-$menu_width);
+    }
+    @include media-breakpoint-down('sm') {
+      $menu_width: 80vw;
+      transform: translateX(-$menu_width);
+    }
+  }
+}
+
+main {
+  width: 100%;
+}
+
+@mixin section-padding() {
+  padding-top: 5em;
+  padding-bottom: 3em;
+}
+
+html,
+:root {
+  @include media-breakpoint-down(md) {
+    font-size: $font-size-root * 1.2;
+  }
+}
+
+body {
+  line-height: 1.4;
+  color: black;
+  font-size: 1.2rem;
+  width: 100vw;
+  overflow-x: hidden;
+
+  &.menu-open {
+    overflow-y: hidden;
+  }
+
+  header {
+    .header-contacts {
+      margin-top: 3em;
+
+      p {
+        text-align: right;
+        font-weight: 100;
+      }
+    }
+  }
+
+}
+
+a {
+  color: $font-color;
+}
+
+.page-header-wrapper {
+  margin-top: 0;
+  background: #fff;
+  border-bottom: 1px solid $gray-200;
+
+  .page-header {
+    border-bottom: 0;
+    text-align: center;
+    padding-bottom: 9px;
+    margin: 40px 0 20px;
+  }
+}
+
+img {
+  width: 100%;
+}
+
+
+.sr-only {
+  @extend .visually-hidden;
+}
+
+.sr-only-focusable {
+  @extend .visually-hidden-focusable;
+}
+
+.bg-white {
+  background: white;
+}
+
+#toTop {
+  bottom: 40px;
+  right: 40px;
+  cursor: pointer;
+  display: none;
+}
+
+.img-thumbnail {
+  padding: 4px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 0;
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pretty-thumb {
+  margin-bottom: 30px;
+}
+
+
+/* ! */
+/* !#################################################################################################### */
+/* ! Typografie */
+/* !#################################################################################################### */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $primary;
+  font-family: $font-family;
+}
+
+p {
+  font-family: $font-family-sans-serif;
+}
+
+
+.teaser-wrapper {
+  @include section-padding();
+  border-top: 1px solid #fff;
+  background: $gray-100;
+
+  figure {
+    h3 {
+      font-size: floor($font-size-h3/1.2);
+      color: #fff;
+      padding: .31em .51em;
+      margin-top: 0;
+      background: $primary;
+    }
+  }
+}
+
+
+.news-wrapper,
+.galerie-wrapper {
+  @include section-padding();
+  border-bottom: 1px solid $gray-200;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1.72em;
+  }
+
+  .news-item,
+  .galerie-item {
+    h3 {
+      font-size: floor($font-size-h3/1.2);
+    }
+
+    small {
+      display: block;
+      border-bottom: 1px solid $gray-200;
+      padding: .5em 0;
+      margin-bottom: .55em;
+      font-weight: 100;
+      font-style: italic;
+    }
+  }
+}
+
+
+.text-block-wrapper {
+  @include section-padding();
+
+  h2 {
+    text-align: center;
+  }
+}
+
+
+#map-holder {
+  height: 465px;
+}
+
+
+.kontakt-daten {
+  h3 {
+    font-size: floor($font-size-h3/1.2);
+    color: #fff;
+    padding: .31em .51em;
+    margin-top: 0;
+    background: $primary;
+  }
+}
+
+dt,
+dd {
+  float: left
+}
+
+dt {
+  min-width: 200px;
+}
+
+dt {
+  clear: both
+}
+
+.kontakt-form-wrapper {
+  @include section-padding();
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1em;
+  }
+
+  textarea {
+    height: 135px;
+  }
+}
+
+
+.pretty-thumb {
+  margin-bottom: 30px;
+}
+
+.img-thumbnail {
+  padding: 4px;
+  line-height: 1.42857;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 0;
+  transition: 0.2s ease-in-out;
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+.colored {
+  background: #173860;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.passpic a img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fbox {
+  z-index: 999;
+  padding: 20px 30px;
+  position: absolute;
+  margin-left: 45%;
+  top: 100px;
+}
+
+section.text {
+  padding: 3rem 0;
+}

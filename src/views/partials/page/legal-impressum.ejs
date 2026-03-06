@@ -1,0 +1,118 @@
+<section class="section">
+  <div class="container">
+    <div class="legal-grid">
+      <article class="panel" data-reveal>
+        <h3>Verantwortlicher</h3>
+        <div class="detail-list">
+          <div class="detail-row">
+            <span>Funktion</span>
+            <strong><%= impressumData.responsible_role %></strong>
+          </div>
+          <div class="detail-row">
+            <span>Name</span>
+            <strong><%= impressumData.responsible_name %></strong>
+          </div>
+          <div class="detail-row">
+            <span>Anschrift</span>
+            <strong><%= impressumData.address %></strong>
+          </div>
+          <div class="detail-row">
+            <span>Telefon</span>
+            <strong><%= impressumData.phone %></strong>
+          </div>
+          <div class="detail-row">
+            <span>E-Mail</span>
+            <strong><%= impressumData.email %></strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Register und Verein</h3>
+        <div class="detail-list">
+          <div class="detail-row">
+            <span>Verein</span>
+            <strong><%= contact.club %></strong>
+          </div>
+          <div class="detail-row">
+            <span>Registergericht</span>
+            <strong><%= impressumData.register_court %></strong>
+          </div>
+          <div class="detail-row">
+            <span>Registernummer</span>
+            <strong><%= impressumData.register_number %></strong>
+          </div>
+          <div class="detail-row">
+            <span>Mitgliedsbeitrag</span>
+            <strong><%= impressumData.membership_fee %></strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" data-reveal data-delay="2">
+        <h3>Bankverbindung</h3>
+        <div class="detail-list">
+          <div class="detail-row">
+            <span>IBAN</span>
+            <strong><%= impressumData.iban %></strong>
+          </div>
+          <div class="detail-row">
+            <span>BIC</span>
+            <strong><%= impressumData.bic %></strong>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <div class="archive-layout archive-layout-extended">
+      <article class="panel" data-reveal>
+        <h3>Geschaeftsfuehrender Vorstand</h3>
+        <ul class="board-list board-list-dark">
+          <% boardMembers.slice(0, 3).forEach(function (member) { %>
+            <li>
+              <span><%= member.role %></span>
+              <strong><%= member.name %></strong>
+            </li>
+          <% }); %>
+        </ul>
+      </article>
+
+      <article class="panel" data-reveal data-delay="1">
+        <h3>Erweiterter Vorstand</h3>
+        <ul class="board-list board-list-dark">
+          <% impressumData.extended_board.forEach(function (member) { %>
+            <li>
+              <span><%= member.role %></span>
+              <strong><%= member.name %></strong>
+            </li>
+          <% }); %>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-compact">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <div>
+        <p class="section-tag">Haftungsausschluss</p>
+        <h2 class="section-title">Strukturelle Uebernahme der alten Rechtshinweise</h2>
+      </div>
+      <p class="section-intro">Die alte Website fuehrte umfangreiche rechtliche Standardtexte. In der neuen Struktur werden die Kernpunkte erst einmal klar gegliedert, damit sie spaeter ohne Layoutbruch vertieft werden koennen.</p>
+    </header>
+
+    <div class="legal-grid">
+      <% legalNoticeSections.forEach(function (section, index) { %>
+        <article class="panel detail-card" data-reveal data-delay="<%= index % 3 %>">
+          <span><%= section.title %></span>
+          <strong><%= section.text %></strong>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
